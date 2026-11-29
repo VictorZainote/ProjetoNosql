@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tickets Pulse — Apresentação Final (Marco 2 · NoSQL)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'bg-base': '#090D16',
+            'bg-card': '#111827',
+            'bg-elevated': '#182234',
+            'line': '#25324A',
+            'brand': '#026CDF',
+            'cyan-acc': '#38BDF8',
+            'teal-acc': '#2EC4B6',
+            'orange-acc': '#F97316',
+            'purple-acc': '#C084FC',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Instrument Sans"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Spline Sans Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; background: #090D16; color: #F1F5F9; overflow: hidden; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      vertical-align: middle; overflow: hidden; white-space: nowrap;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: calc(100vh - 60px);
+      padding: 36px 56px 28px;
+      overflow-y: auto;
+      position: relative;
+      animation: fadeSlide 220ms ease-out;
+    }
+    .slide.active { display: flex; flex-direction: column; justify-content: center; }
+    .slide-inner { max-width: 1240px; width: 100%; margin: 0 auto; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cover-bg {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.22), transparent 44%),
+        radial-gradient(circle at 15% 82%, rgba(249, 115, 22, 0.16), transparent 42%),
+        radial-gradient(circle at 55% 65%, rgba(192, 132, 252, 0.12), transparent 46%),
+        #090D16;
+    }
+
+    /* Exportar para PDF (Ctrl+P): cada slide vira uma página 16:9 limpa */
+    @media print {
+      @page { size: landscape; margin: 0; }
+      html, body { overflow: visible !important; height: auto !important; background: #090D16 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #controls-bar, #notes-drawer { display: none !important; }
+      .slide {
+        display: flex !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-body antialiased selection:bg-brand selection:text-white">
+
+  <!-- Barra de progresso no topo -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-slate-900 z-50">
+    <div id="progress-bar" class="h-full bg-gradient-to-r from-brand via-cyan-acc to-teal-acc transition-all duration-300" style="width: 10%;"></div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 1: CAPA                                                       -->
+  <!-- =================================================================== -->
+  <section class="slide active cover-bg"
+    data-speaker="Ambos (Leonardo & Victor)"
+    data-time="0:30"
+    data-notes="Abertura rápida (30s): apresentem o nome da plataforma Tickets Pulse, o objetivo do Marco 2 (evoluir o sistema para integrar as 4 famílias NoSQL em uma aplicação real) e digam como dividiram a fala: problema e fundamentos, arquitetura das 4 famílias, demonstração ao vivo e lições aprendidas.">
+    <div class="slide-inner flex flex-col gap-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="px-3.5 py-1.5 rounded-full bg-brand/20 border border-brand/50 text-cyan-acc text-xs font-bold uppercase tracking-widest">
+          Projeto Incremental · Marco 2
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-line text-slate-300 text-xs font-medium">
+          Bancos de Dados NoSQL: Persistência e Distribuição de Big Data · CEUB
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand to-cyan-acc flex items-center justify-center shadow-2xl shadow-brand/30">
+            <span class="material-symbols-outlined text-white text-[36px]">confirmation_number</span>
+          </div>
+          <h1 class="font-display font-extrabold text-5xl md:text-7xl tracking-tight text-white">
+            tickets<span class="text-cyan-acc">pulse</span>
+          </h1>
+        </div>
+        <p class="text-xl md:text-2xl text-slate-300 max-w-3xl leading-relaxed">
+          Plataforma distribuída de ingressos e filas virtuais com <strong class="text-white">Arquitetura NoSQL Poliglota</strong> integrando as 4 famílias da disciplina.
+        </p>
+      </div>
+
+      <!-- Pílulas das 4 Famílias -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl">
+        <div class="p-3.5 rounded-xl bg-bg-card/90 border border-orange-acc/40 flex items-center gap-3">
+          <span class="material-symbols-outlined text-orange-acc text-[24px]">memory</span>
+          <div>
+            <div class="font-bold text-sm text-white">Redis</div>
+            <div class="text-xs text-slate-400">Chave-Valor</div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-bg-card/90 border border-cyan-acc/40 flex items-center gap-3">
+          <span class="material-symbols-outlined text-cyan-acc text-[24px]">description</span>
+          <div>
+            <div class="font-bold text-sm text-white">MongoDB</div>
+            <div class="text-xs text-slate-400">Documentos</div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-bg-card/90 border border-teal-acc/40 flex items-center gap-3">
+          <span class="material-symbols-outlined text-teal-acc text-[24px]">storage</span>
+          <div>
+            <div class="font-bold text-sm text-white">Cassandra</div>
+            <div class="text-xs text-slate-400">Wide-Column</div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-bg-card/90 border border-purple-acc/40 flex items-center gap-3">
+          <span class="material-symbols-outlined text-purple-acc text-[24px]">hub</span>
+          <div>
+            <div class="font-bold text-sm text-white">Neo4j</div>
+            <div class="text-xs text-slate-400">Grafos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-line/70 flex flex-wrap items-center justify-between gap-4 text-sm text-slate-300">
+        <div class="flex items-center gap-6">
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-cyan-acc"></span><strong>Leonardo Soares Paes</strong></span>
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-teal-acc"></span><strong>Victor Zainote</strong></span>
+        </div>
+        <span class="font-mono text-xs text-slate-400">Tempo alvo: ~10 min · Use ← → para navegar · Tecla N para notas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 2: O PROBLEMA & EVOLUÇÃO                                      -->
+  <!-- =================================================================== -->
+  <section class="slide"
+    data-speaker="Leonardo"
+    data-time="1:00"
+    data-notes="Leonardo (1 min): Comece contextualizando a dor real de grandes bilheterias: 100 mil fãs simultâneos tentando comprar 50 mil ingressos no segundo em que abre a venda. Explique rapidamente os 3 motivos pelos quais um banco relacional tradicional falha nesse cenário (locks na linha de estoque, esquema rígido para eventos e JOINs recursivos para antifraude). Feche mostrando o salto do Marco 1 (2 bancos) para o Marco 2 (4 bancos funcionando integrados).">
+    <div class="slide-inner flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-acc">01 · Contexto &amp; Motivação</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mt-1">O Problema Real &amp; Limites do Relacional</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-cyan-acc/15 text-cyan-acc font-mono text-xs font-semibold">Fala: Leonardo · 1:00</span>
+      </div>
+
+      <!-- Métricas de Escala -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-bg-card border border-line">
+          <span class="text-xs font-mono uppercase text-slate-400">Pico de Concorrência</span>
+          <div class="font-display font-extrabold text-3xl text-cyan-acc mt-1">100.000 usuários</div>
+          <p class="text-xs text-slate-400 mt-1">Acessando simultaneamente na abertura das vendas</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-bg-card border border-line">
+          <span class="text-xs font-mono uppercase text-slate-400">Taxa de Requisições</span>
+          <div class="font-display font-extrabold text-3xl text-orange-acc mt-1">15.000+ req/s</div>
+          <p class="text-xs text-slate-400 mt-1">Disputando 50.000 ingressos com risco de overselling</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-bg-card border border-line">
+          <span class="text-xs font-mono uppercase text-slate-400">Evolução do Projeto</span>
+          <div class="font-display font-extrabold text-3xl text-teal-acc mt-1">2 → 4 Famílias</div>
+          <p class="text-xs text-slate-400 mt-1">Marco 1 (Redis + Cassandra) → Marco 2 (+ Mongo + Neo4j)</p>
+        </div>
+      </div>
+
+      <!-- Comparação Relacional vs Poliglota -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="p-6 rounded-2xl bg-red-950/25 border border-red-500/35 flex flex-col gap-3">
+          <h3 class="font-display font-bold text-lg text-red-300 flex items-center gap-2">
+            <span class="material-symbols-outlined">block</span>
+            Por que um Banco Relacional sofre aqui?
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-200 list-disc pl-5">
+            <li><strong>Contenção de Locks:</strong> milhares de <code class="font-mono text-red-200">UPDATE estoque</code> na mesma linha causam filas de lock, timeouts e deadlocks.</li>
+            <li><strong>Escala horizontal custosa:</strong> transações distribuídas e JOINs entre shards degradam sob picos extremos.</li>
+            <li><strong>Esquema rígido:</strong> shows, conferências e jogos possuem metadados e regras completamente distintos.</li>
+            <li><strong>Antifraude lento:</strong> detectar cambistas em múltiplos saltos exige <code class="font-mono text-red-200">JOIN</code> recursivo pesado em SQL.</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-emerald-950/20 border border-teal-acc/40 flex flex-col gap-3">
+          <h3 class="font-display font-bold text-lg text-teal-acc flex items-center gap-2">
+            <span class="material-symbols-outlined">check_circle</span>
+            Nossa Resposta no Marco 2 (Persistência Poliglota)
+          </h3>
+          <ul class="space-y-2.5 text-sm text-slate-200 list-disc pl-5">
+            <li><strong>Redis (Chave-Valor):</strong> absorve fila virtual, reservas com TTL e estoque atômico em memória.</li>
+            <li><strong>MongoDB (Documentos):</strong> armazena catálogo flexível de eventos, usuários e carteira de ingressos.</li>
+            <li><strong>Cassandra (Wide-Column):</strong> registra histórico durável de compras e auditoria <em>query-first</em>.</li>
+            <li><strong>Neo4j (Grafos):</strong> identifica anéis de cambismo (mesmo device/cartão) e repasses P2P.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 3: ARQUITETURA POLIGLOTA & FLUXO DE COMPRA                    -->
+  <!-- =================================================================== -->
+  <section class="slide"
+    data-speaker="Victor"
+    data-time="1:15"
+    data-notes="Victor (1m15s): Mostre o desenho completo da arquitetura. Destaque que criamos duas visões na interface: o portal para o comprador (tipo Ticketmaster) e a aba de Avaliação do Professor. Em seguida, percorra os 5 passos do ciclo de vida da compra embaixo, deixando claro qual banco entra em ação em cada momento.">
+    <div class="slide-inner flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-acc">02 · Visão Macro</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mt-1">Arquitetura Poliglota &amp; Ciclo de Vida</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-teal-acc/15 text-teal-acc font-mono text-xs font-semibold">Fala: Victor · 1:15</span>
+      </div>
+
+      <!-- Diagrama Visual -->
+      <div class="p-6 rounded-2xl bg-bg-card border border-line flex flex-col gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Frontend -->
+          <div class="lg:col-span-3 p-4 rounded-xl bg-bg-elevated border border-brand/50 text-center flex flex-col items-center gap-1.5">
+            <span class="material-symbols-outlined text-cyan-acc text-[30px]">web</span>
+            <strong class="text-white text-sm">Painel Web Tickets Pulse</strong>
+            <span class="text-xs text-slate-400">Portal de Eventos + Aba Avaliação do Professor</span>
+          </div>
+
+          <div class="hidden lg:flex lg:col-span-1 justify-center text-slate-500">
+            <span class="material-symbols-outlined text-[28px]">arrow_forward</span>
+          </div>
+
+          <!-- API -->
+          <div class="lg:col-span-3 p-4 rounded-xl bg-bg-elevated border border-cyan-acc/50 text-center flex flex-col items-center gap-1.5">
+            <span class="material-symbols-outlined text-white text-[30px]">dns</span>
+            <strong class="text-white text-sm">API Orquestradora</strong>
+            <span class="font-mono text-[11px] text-cyan-acc">Node.js + Express</span>
+            <span class="text-xs text-slate-400">Docker Live ou Fallback Memory</span>
+          </div>
+
+          <div class="hidden lg:flex lg:col-span-1 justify-center text-slate-500">
+            <span class="material-symbols-outlined text-[28px]">arrow_forward</span>
+          </div>
+
+          <!-- 4 Bancos -->
+          <div class="lg:col-span-4 grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-orange-950/30 border border-orange-acc/50">
+              <div class="font-bold text-xs text-orange-acc">REDIS</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Fila · Estoque · TTL</div>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-950/30 border border-cyan-acc/50">
+              <div class="font-bold text-xs text-cyan-acc">MONGODB</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Eventos · Ingressos</div>
+            </div>
+            <div class="p-3 rounded-xl bg-teal-950/30 border border-teal-acc/50">
+              <div class="font-bold text-xs text-teal-acc">CASSANDRA</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Compras · Auditoria</div>
+            </div>
+            <div class="p-3 rounded-xl bg-purple-950/30 border border-purple-acc/50">
+              <div class="font-bold text-xs text-purple-acc">NEO4J</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Antifraude · Repasses</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Etapas do Ciclo de Vida -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+        <div class="p-4 rounded-xl bg-bg-card border border-line flex flex-col gap-1.5">
+          <span class="font-mono text-xs font-bold text-cyan-acc">1. DESCOBERTA</span>
+          <p class="text-xs text-slate-300">Catálogo lido do <strong>MongoDB</strong> + saldo ao vivo do <strong>Redis</strong>.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-bg-card border border-line flex flex-col gap-1.5">
+          <span class="font-mono text-xs font-bold text-orange-acc">2. FILA VIRTUAL</span>
+          <p class="text-xs text-slate-300">Entrada por timestamp via <code class="text-orange-300">ZADD</code> / <code class="text-orange-300">ZRANK</code> no <strong>Redis</strong>.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-bg-card border border-line flex flex-col gap-1.5">
+          <span class="font-mono text-xs font-bold text-orange-acc">3. RESERVA TTL</span>
+          <p class="text-xs text-slate-300"><code class="text-orange-300">DECRBY</code> atômico + Hash com <code class="text-orange-300">EXPIRE 600s</code>.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-bg-card border border-line flex flex-col gap-1.5">
+          <span class="font-mono text-xs font-bold text-teal-acc">4. CHECKOUT</span>
+          <p class="text-xs text-slate-300">Grava em <strong>Cassandra</strong>, emite passes no <strong>Mongo</strong> e arestas no <strong>Neo4j</strong>.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-bg-card border border-line flex flex-col gap-1.5">
+          <span class="font-mono text-xs font-bold text-purple-acc">5. ANTIFRAUDE</span>
+          <p class="text-xs text-slate-300">Transferência atualiza <strong>Mongo</strong> e cria grafo de risco no <strong>Neo4j</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 4: FAMÍLIA 1 — CHAVE-VALOR (REDIS)                            -->
+  <!-- =================================================================== -->
+  <section class="slide"
+    data-speaker="Leonardo"
+    data-time="0:50"
+    data-notes="Leonardo (50s): Explique que o Redis é a linha de frente de alta concorrência. Fale das 3 estruturas que usamos: Sorted Set para garantir ordem justa na fila (O(log N)), DECRBY atômico para impedir venda duplicada do último ingresso sem locks pesados, e Hash com EXPIRE de 600s para reservas temporárias — lembrando que se o TTL expirar, o worker devolve o estoque com INCRBY.">
+    <div class="slide-inner flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-orange-acc">03 · Família Chave-Valor</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mt-1">Redis: Fila Virtual, Estoque Atômico &amp; TTL</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-cyan-acc/15 text-cyan-acc font-mono text-xs font-semibold">Fala: Leonardo · 0:50</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col gap-3.5">
+          <div class="p-4 rounded-xl bg-bg-card border border-orange-acc/40">
+            <div class="font-bold text-sm text-orange-acc">1. Fila Virtual · Sorted Set (ZSET)</div>
+            <p class="text-xs text-slate-300 mt-1">Score = timestamp de chegada. Garante ordem justa (FIFO) e consulta da posição exata em <strong>O(log N)</strong>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-bg-card border border-orange-acc/40">
+            <div class="font-bold text-sm text-orange-acc">2. Estoque Atômico · Counter (String)</div>
+            <p class="text-xs text-slate-300 mt-1">Execução single-threaded de <code class="font-mono text-orange-300">DECRBY</code> garante <strong>zero overselling</strong> sob picos de 15k req/s.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-bg-card border border-orange-acc/40">
+            <div class="font-bold text-sm text-orange-acc">3. Reserva Temporária · Hash + EXPIRE</div>
+            <p class="text-xs text-slate-300 mt-1"><strong>Soft State (BASE):</strong> reserva expira em 600s; se não paga, o worker estorna o saldo via <code class="font-mono text-orange-300">INCRBY</code>.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-5 rounded-2xl bg-[#0B101D] border border-line flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between border-b border-line pb-2.5">
+            <span class="font-mono text-xs text-orange-acc font-semibold">Comandos Reais Executados (src/db/redisStore.js)</span>
+            <span class="font-mono text-[11px] text-slate-400">Latência &lt; 1 ms</span>
+          </div>
+          <pre class="font-mono text-xs md:text-sm text-slate-200 leading-relaxed overflow-x-auto"><code><span class="text-slate-500"># 1. Entrada e consulta na fila virtual (Sorted Set)</span>
+<span class="text-orange-acc">ZADD</span>  fila:evt-rock-bsb-2026 1795608617331 usuario:usr-victor
+<span class="text-orange-acc">ZRANK</span> fila:evt-rock-bsb-2026 usuario:usr-victor
+
+<span class="text-slate-500"># 2. Decremento atômico do setor escolhido</span>
+<span class="text-orange-acc">DECRBY</span> estoque:evt-rock-bsb-2026:pista-premium 2
+
+<span class="text-slate-500"># 3. Reserva efêmera com TTL de 10 minutos (600s)</span>
+<span class="text-orange-acc">HSET</span>   reserva:usr-victor eventoId evt-rock-bsb-2026 setor pista-premium qtd 2
+<span class="text-orange-acc">EXPIRE</span> reserva:usr-victor 600
+
+<span class="text-slate-500"># 4. Se expirar sem checkout → estorno pelo worker</span>
+<span class="text-teal-acc">INCRBY</span> estoque:evt-rock-bsb-2026:pista-premium 2</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 5: FAMÍLIA 2 — DOCUMENTOS (MONGODB)                           -->
+  <!-- =================================================================== -->
+  <section class="slide"
+    data-speaker="Leonardo"
+    data-time="0:45"
+    data-notes="Leonardo (45s): No Marco 2 incluímos o MongoDB para tudo o que é dado semiestruturado e rico: catálogo de eventos, perfis de usuários e os ingressos digitais emitidos. Destaque a flexibilidade de esquema: um festival tem 'lote_atual' e 'regras_acesso', enquanto uma conferência tem 'certificado_horas' e 'trilhas', convivendo na mesma coleção sem ALTER TABLE. E o ingresso já embute o array de histórico de transferências.">
+    <div class="slide-inner flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-acc">04 · Família Documentos</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mt-1">MongoDB: Catálogo Flexível &amp; Ingressos Digitais</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-cyan-acc/15 text-cyan-acc font-mono text-xs font-semibold">Fala: Leonardo · 0:45</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col gap-3.5">
+          <div class="p-4 rounded-xl bg-bg-card border border-cyan-acc/40">
+            <div class="font-bold text-sm text-cyan-acc">Coleção <code>eventos</code></div>
+            <p class="text-xs text-slate-300 mt-1">Embute array de <code>setores</code> e <code>metadados</code> específicos por categoria (show, conferência, futebol) em uma única leitura JSON.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-bg-card border border-cyan-acc/40">
+            <div class="font-bold text-sm text-cyan-acc">Coleção <code>usuarios</code></div>
+            <p class="text-xs text-slate-300 mt-1">17 perfis pré-carregados (clientes VIP, estudantes, contas monitoradas) + cadastro dinâmico ao vivo via API.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-bg-card border border-cyan-acc/40">
+            <div class="font-bold text-sm text-cyan-acc">Coleção <code>ingressos</code></div>
+            <p class="text-xs text-slate-300 mt-1">QR Code, titular atual e array <code>historico_transferencias</code> atualizado atomicamente com <code>$set</code> + <code>$push</code>.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-5 rounded-2xl bg-[#0B101D] border border-line flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-line pb-2">
+            <span class="font-mono text-xs text-cyan-acc font-semibold">Documentos BSON / JSON (eventos &amp; ingressos)</span>
+            <span class="font-mono text-[11px] text-slate-400">Schema-on-Read</span>
+          </div>
+          <pre class="font-mono text-xs text-slate-200 leading-relaxed overflow-x-auto"><code><span class="text-slate-500">// db.eventos — metadados diferentes sem ALTER TABLE</span>
+{
+  <span class="text-cyan-acc">"_id"</span>: "evt-rock-bsb-2026",
+  <span class="text-cyan-acc">"nome"</span>: "Festival Pulse Brasília 2026",
+  <span class="text-cyan-acc">"setores"</span>: [
+    { "codigo": "pista-premium", "preco": 480.0, "capacidade": 10000 }
+  ],
+  <span class="text-cyan-acc">"metadados"</span>: { "lote_atual": "3º Lote Virada", "classificacao": "18 anos" }
+}
+
+<span class="text-slate-500">// db.ingressos — transferência com $set + $push</span>
+{
+  <span class="text-teal-acc">"_id"</span>: "tkt-8a4f21c0-1", <span class="text-teal-acc">"titular_id"</span>: "usr-ana", <span class="text-teal-acc">"qr_code"</span>: "PULSE-8A4F21-1",
+  <span class="text-teal-acc">"historico_transferencias"</span>: [
+    { "de": "usr-victor", "para": "usr-ana", "em": "2026-11-29T14:20:00Z" }
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 6: FAMÍLIA 3 — WIDE-COLUMN (CASSANDRA)                        -->
+  <!-- =================================================================== -->
+  <section class="slide"
+    data-speaker="Victor"
+    data-time="0:50"
+    data-notes="Victor (50s): Explique o conceito de modelagem Query-First no Cassandra: primeiro definimos a pergunta mais frequente do negócio ('quais foram as últimas compras do evento X?'), e depois desenhamos a tabela para responder em 1 único acesso de partição. Mostre a Partition Key (evento_id) e a Clustering Column (comprado_em DESC), que já deixa os dados ordenados em disco.">
+    <div class="slide-inner flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-teal-acc">05 · Família Wide-Column</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mt-1">Cassandra: Histórico &amp; Auditoria Query-First</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-teal-acc/15 text-teal-acc font-mono text-xs font-semibold">Fala: Victor · 0:50</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 p-5 rounded-2xl bg-[#0B101D] border border-line flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-line pb-2">
+            <span class="font-mono text-xs text-teal-acc font-semibold">Schema CQL (db/cassandra-init.cql)</span>
+            <span class="font-mono text-[11px] text-slate-400">Zero Joins · Partition Hit 100%</span>
+          </div>
+          <pre class="font-mono text-xs md:text-sm text-slate-200 leading-relaxed overflow-x-auto"><code><span class="text-teal-acc">CREATE TABLE</span> compras_por_evento (
+  evento_id    text,
+  comprado_em  timestamp,
+  compra_id    uuid,
+  usuario_id   text,
+  setor        text,
+  quantidade   int,
+  valor_total  decimal,
+  status       text,
+  <span class="text-cyan-acc">PRIMARY KEY</span> ((<span class="text-orange-acc">evento_id</span>), <span class="text-teal-acc">comprado_em</span>, compra_id)
+) <span class="text-teal-acc">WITH CLUSTERING ORDER BY</span> (comprado_em DESC);
+
+<span class="text-slate-500">-- Consulta direta em 1 partição, já ordenada do mais recente:</span>
+<span class="text-teal-acc">SELECT</span> * <span class="text-teal-acc">FROM</span> compras_por_evento
+<span class="text-teal-acc">WHERE</span> evento_id = 'evt-rock-bsb-2026' <span class="text-teal-acc">LIMIT</span> 50;</code></pre>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3.5">
+          <div class="p-4 rounded-xl bg-bg-card border border-teal-acc/40">
+            <div class="font-bold text-sm text-orange-acc">Partition Key: <code>(evento_id)</code></div>
+            <p class="text-xs text-slate-300 mt-1">Determina exatamente qual nó do anel Cassandra armazena o histórico de cada evento via Consistent Hashing.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-bg-card border border-teal-acc/40">
+            <div class="font-bold text-sm text-teal-acc">Clustering Column: <code>comprado_em DESC</code></div>
+            <p class="text-xs text-slate-300 mt-1">Mantém as compras fisicamente ordenadas por data em disco — dispensa <code>ORDER BY</code> em memória.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-bg-card border border-teal-acc/40">
+            <div class="font-bold text-sm text-cyan-acc">Trilha Imutável: <code>auditoria_eventos</code></div>
+            <p class="text-xs text-slate-300 mt-1">Escrita append-only de altíssima vazão registrando reservas, expirações TTL, checkouts e transferências.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 7: FAMÍLIA 4 — GRAFOS (NEO4J)                                 -->
+  <!-- =================================================================== -->
+  <section class="slide"
+    data-speaker="Victor"
+    data-time="0:50"
+    data-notes="Victor (50s): Apresente o Neo4j como o motor antifraude do Tickets Pulse. Mostre como os nós (Usuário, Dispositivo, Cartão e Evento) se conectam. Com uma consulta Cypher simples de 4 linhas, descobrimos em tempo real quando contas diferentes (como Bots #01, #02 e #03) usaram o mesmo device ou o mesmo cartão, além de detectar repasses em cadeia (TRANSFERIU_PARA).">
+    <div class="slide-inner flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-purple-acc">06 · Família Grafos</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mt-1">Neo4j: Detecção de Cambismo &amp; Anéis de Fraude</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-teal-acc/15 text-teal-acc font-mono text-xs font-semibold">Fala: Victor · 0:50</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Esquema Visual de Anel de Fraude -->
+        <div class="lg:col-span-5 p-5 rounded-2xl bg-bg-card border border-purple-acc/40 flex flex-col justify-between gap-4">
+          <div class="text-xs font-mono uppercase text-purple-acc font-semibold">Padrão Detectado no Grafo</div>
+
+          <div class="p-4 rounded-xl bg-bg-elevated border border-line flex flex-col gap-3 text-xs font-mono">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-red-500/20 border border-red-400/50 text-red-200">Bot #01</span>
+              <span class="text-purple-acc">─[:USOU_DISPOSITIVO]→</span>
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/25 border border-purple-400 text-purple-100">dev-bot-farm-99</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-red-500/20 border border-red-400/50 text-red-200">Bot #02</span>
+              <span class="text-purple-acc">─[:USOU_DISPOSITIVO]→</span>
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/25 border border-purple-400 text-purple-100">dev-bot-farm-99</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200">Laranja #1/2</span>
+              <span class="text-orange-acc">─[:PAGOU_COM]→</span>
+              <span class="px-2.5 py-1 rounded-lg bg-orange-500/25 border border-orange-400 text-orange-100">card-corp-7777</span>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-300 leading-relaxed">
+            <strong>4 tipos de nós:</strong> <code>Usuario</code>, <code>Evento</code>, <code>Dispositivo</code> e <code>Cartao</code>.<br/>
+            <strong>4 arestas:</strong> <code>COMPROU</code>, <code>USOU_DISPOSITIVO</code>, <code>PAGOU_COM</code> e <code>TRANSFERIU_PARA</code>.
+          </div>
+        </div>
+
+        <!-- Cypher Query -->
+        <div class="lg:col-span-7 p-5 rounded-2xl bg-[#0B101D] border border-line flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between border-b border-line pb-2">
+            <span class="font-mono text-xs text-purple-acc font-semibold">Consulta Cypher Antifraude (src/db/neo4jStore.js)</span>
+            <span class="font-mono text-[11px] text-slate-400">Index-Free Adjacency</span>
+          </div>
+          <pre class="font-mono text-xs md:text-sm text-slate-200 leading-relaxed overflow-x-auto"><code><span class="text-slate-500">// Encontra dispositivos compartilhados por múltiplas contas</span>
+<span class="text-purple-acc">MATCH</span> (u:Usuario)-[:USOU_DISPOSITIVO]-&gt;(d:Dispositivo)
+<span class="text-purple-acc">WITH</span> d, collect(DISTINCT u.id) <span class="text-purple-acc">AS</span> usuarios
+<span class="text-purple-acc">WHERE</span> size(usuarios) &gt; 1
+<span class="text-purple-acc">RETURN</span> 'Dispositivo' <span class="text-purple-acc">AS</span> tipo, d.id <span class="text-purple-acc">AS</span> recurso, usuarios
+
+<span class="text-purple-acc">UNION</span>
+
+<span class="text-slate-500">// Encontra o mesmo cartão usado por contas distintas</span>
+<span class="text-purple-acc">MATCH</span> (u:Usuario)-[:PAGOU_COM]-&gt;(c:Cartao)
+<span class="text-purple-acc">WITH</span> c, collect(DISTINCT u.id) <span class="text-purple-acc">AS</span> usuarios
+<span class="text-purple-acc">WHERE</span> size(usuarios) &gt; 1
+<span class="text-purple-acc">RETURN</span> 'Cartao' <span class="text-purple-acc">AS</span> tipo, c.hash <span class="text-purple-acc">AS</span> recurso, usuarios;</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 8: FUNDAMENTOS DISTRIBUÍDOS (CAP, BASE, SHARDING)             -->
+  <!-- =================================================================== -->
+  <section class="slide"
+    data-speaker="Leonardo"
+    data-time="1:00"
+    data-notes="Leonardo (1 min): Resuma os fundamentos da Unidade 1 aplicados ao projeto inteiro. O ponto-chave para o professor: não escolhemos CP ou AP de forma cega para o sistema inteiro — aplicamos por operação! Fila e catálogo priorizam disponibilidade (AP/BASE), enquanto o estoque usa atomicidade (DECRBY) e o Cassandra usa consistência ajustável (QUORUM). Mencione Consistent Hashing no Redis/Cassandra e Replica Sets no MongoDB.">
+    <div class="slide-inner flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-acc">07 · Fundamentos de Sistemas Distribuídos</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mt-1">CAP, ACID vs. BASE, Sharding e Replicação</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-cyan-acc/15 text-cyan-acc font-mono text-xs font-semibold">Fala: Leonardo · 1:00</span>
+      </div>
+
+      <div class="rounded-2xl bg-bg-card border border-line overflow-hidden">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead class="bg-bg-elevated border-b border-line font-mono text-xs uppercase text-slate-300">
+            <tr>
+              <th class="px-5 py-3.5">Tecnologia</th>
+              <th class="px-5 py-3.5">CAP / Consistência</th>
+              <th class="px-5 py-3.5">Modelo (ACID / BASE)</th>
+              <th class="px-5 py-3.5">Sharding &amp; Replicação</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line text-slate-200">
+            <tr>
+              <td class="px-5 py-4 font-bold text-orange-acc">Redis (Chave-Valor)</td>
+              <td class="px-5 py-4"><strong>AP</strong> na fila · Atomicidade no <code>DECRBY</code></td>
+              <td class="px-5 py-4"><strong>BASE</strong> (<em>Soft State</em> via TTL 600s)</td>
+              <td class="px-5 py-4">Consistent Hashing (Hash Slots) + Master-Slave</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-bold text-cyan-acc">MongoDB (Documentos)</td>
+              <td class="px-5 py-4"><strong>CP</strong> no Primary (leitura escalável em réplicas)</td>
+              <td class="px-5 py-4">Atomicidade em documento único (<code>$set</code>/<code>$push</code>)</td>
+              <td class="px-5 py-4">Sharding por <code>evento_id</code> + Replica Sets</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-bold text-teal-acc">Cassandra (Wide-Column)</td>
+              <td class="px-5 py-4"><strong>AP</strong> com consistência ajustável (<code>QUORUM</code>)</td>
+              <td class="px-5 py-4"><strong>BASE</strong> (Consistência Eventual, alta escrita)</td>
+              <td class="px-5 py-4">Anel Masterless (Consistent Hashing) · RF = 3</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-bold text-purple-acc">Neo4j (Grafos)</td>
+              <td class="px-5 py-4"><strong>CP</strong> em escrita causal + réplicas analíticas</td>
+              <td class="px-5 py-4">ACID local por transação de grafo</td>
+              <td class="px-5 py-4">Cluster Causal (Leader + Read Replicas)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="p-4 rounded-xl bg-brand/10 border border-brand/40 text-sm text-slate-200 flex items-center gap-3">
+        <span class="material-symbols-outlined text-cyan-acc text-[24px]">lightbulb</span>
+        <span><strong>Decisão Arquitetural:</strong> em vez de forçar uma única garantia para tudo, o Tickets Pulse aplica <strong>BASE</strong> onde a velocidade e disponibilidade importam mais, e <strong>atomicidade / QUORUM</strong> onde não podemos perder dinheiro nem vender ingresso duplicado.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 9: DEMONSTRAÇÃO AO VIVO                                       -->
+  <!-- =================================================================== -->
+  <section class="slide"
+    data-speaker="Ambos (Leonardo & Victor)"
+    data-time="2:15"
+    data-notes="Ambos (~2m15s): Cliquem no botão azul para abrir http://localhost:3000 em nova aba. Façam o fluxo exatamente nos 4 passos listados aqui: (1) Mostrar o portal de eventos limpo, escolher setor e reservar; (2) Ir para Avaliação do Professor, clicar em Simular Pico (+15) e Expirar TTL de uma reserva mostrando o INCRBY; (3) Voltar em Eventos, finalizar uma compra e mostrar no Trace Inspector os comandos de Redis, Mongo, Cassandra e Neo4j; (4) Mostrar os alertas de fraude (dev-bot-farm-99 / card-corp-7777) e transferir um ingresso.">
+    <div class="slide-inner flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-teal-acc">08 · Sistema Funcional</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mt-1">Demonstração ao Vivo (4 Atos)</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-purple-acc/15 text-purple-acc font-mono text-xs font-semibold">Fala: Ambos · 2:15</span>
+          <a href="/" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-brand/30 transition-all">
+            <span class="material-symbols-outlined text-[19px]">open_in_new</span>
+            Abrir Sistema (localhost:3000)
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-bg-card border border-line flex gap-4">
+          <div class="w-10 h-10 rounded-xl bg-brand/20 text-cyan-acc font-display font-extrabold flex items-center justify-center shrink-0">1</div>
+          <div>
+            <h3 class="font-bold text-base text-white">Portal de Eventos (Experiência do Cliente)</h3>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Mostrar o catálogo (4 eventos no MongoDB), entrar na fila virtual, escolher setor no mapa do palco e reservar ingressos por 10 min.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-bg-card border border-line flex gap-4">
+          <div class="w-10 h-10 rounded-xl bg-orange-acc/20 text-orange-acc font-display font-extrabold flex items-center justify-center shrink-0">2</div>
+          <div>
+            <h3 class="font-bold text-base text-white">Pico de Carga &amp; Estorno de TTL (Redis)</h3>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Na aba <strong>Avaliação do Professor</strong>: clicar em <em>Simular Pico (+15)</em> e <em>Expirar TTL</em> de uma reserva para comprovar o estorno atômico (<code class="text-orange-300">INCRBY</code>).</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-bg-card border border-line flex gap-4">
+          <div class="w-10 h-10 rounded-xl bg-teal-acc/20 text-teal-acc font-display font-extrabold flex items-center justify-center shrink-0">3</div>
+          <div>
+            <h3 class="font-bold text-base text-white">Checkout Poliglota + Trace Inspector</h3>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Confirmar pagamento e inspecionar na hora: nova linha no <strong>Cassandra</strong>, ingresso com QR Code no <strong>MongoDB</strong> e comandos no <strong>Trace Inspector</strong>.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-bg-card border border-line flex gap-4">
+          <div class="w-10 h-10 rounded-xl bg-purple-acc/20 text-purple-acc font-display font-extrabold flex items-center justify-center shrink-0">4</div>
+          <div>
+            <h3 class="font-bold text-base text-white">Antifraude &amp; Transferência (Neo4j + MongoDB)</h3>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Mostrar os 2 anéis de cambistas já detectados no grafo e transferir um ingresso na carteira, gerando a aresta <code class="text-purple-300">TRANSFERIU_PARA</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-bg-elevated border border-line flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-300">
+        <span>✅ <strong>7/7 testes automatizados E2E</strong> passando (<code>npm test</code>)</span>
+        <span>🐳 Suporte a <strong>Docker Compose</strong> (4 containers reais) + modo <strong>auto/memory</strong> para demonstração segura</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE 10: LIÇÕES APRENDIDAS & ENCERRAMENTO                          -->
+  <!-- =================================================================== -->
+  <section class="slide cover-bg"
+    data-speaker="Ambos (Leonardo & Victor)"
+    data-time="0:45"
+    data-notes="Ambos (45s): Encerrem com as 3 lições aprendidas na prática ao construir o sistema — isso pesa muito na rubrica do Marco 2! (1) Não existe bala de prata; (2) TTL no Redis exige orquestração de worker para devolver estoque; (3) Modelagem Query-First e Grafos mudam a forma de pensar o sistema. Agradeçam e abram para perguntas.">
+    <div class="slide-inner flex flex-col gap-7">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-acc">09 · Conclusão</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white mt-1">Lições Aprendidas</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-purple-acc/15 text-purple-acc font-mono text-xs font-semibold">Fala: Ambos · 0:45</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-bg-card/90 border border-cyan-acc/40 flex flex-col gap-3">
+          <span class="material-symbols-outlined text-cyan-acc text-[30px]">architecture</span>
+          <h3 class="font-display font-bold text-lg text-white">1. Não existe bala de prata</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Cada família NoSQL resolve um padrão específico. Escolher a tecnologia a partir dos requisitos (concorrência, leitura, grafo) evita gambiarra e gargalos.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-bg-card/90 border border-orange-acc/40 flex flex-col gap-3">
+          <span class="material-symbols-outlined text-orange-acc text-[30px]">timer</span>
+          <h3 class="font-display font-bold text-lg text-white">2. TTL exige orquestração</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            No Redis, <code>EXPIRE</code> apaga a reserva sozinho, mas <strong>não devolve o ingresso ao estoque</strong> — a aplicação/worker precisa estornar via <code>INCRBY</code>.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-bg-card/90 border border-teal-acc/40 flex flex-col gap-3">
+          <span class="material-symbols-outlined text-teal-acc text-[30px]">query_stats</span>
+          <h3 class="font-display font-bold text-lg text-white">3. Query-First muda o design</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            No Cassandra e no Neo4j, primeiro perguntamos <em>"como o sistema vai consultar?"</em> — e só depois modelamos partições, clustering e arestas.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-bg-card/85 border border-line flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="font-display font-extrabold text-2xl text-white">Obrigado! Perguntas?</div>
+          <div class="text-sm text-slate-300 mt-1">Leonardo Soares Paes · Victor Zainote — CEUB · Bancos de Dados NoSQL</div>
+        </div>
+        <div class="flex flex-col items-end gap-1 font-mono text-xs">
+          <a href="https://github.com/VictorZainote/ProjetoNosql" target="_blank" class="text-cyan-acc hover:underline">github.com/VictorZainote/ProjetoNosql</a>
+          <span class="text-slate-400">Tickets Pulse · Marco 2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- GAVETA DE NOTAS DO APRESENTADOR (Tecla N)                           -->
+  <!-- =================================================================== -->
+  <aside id="notes-drawer" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 w-[92%] max-w-4xl p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md border border-cyan-acc/40 shadow-2xl z-40">
+    <div class="flex items-center justify-between mb-1.5">
+      <div class="flex items-center gap-2 text-xs font-mono uppercase text-cyan-acc font-bold">
+        <span class="material-symbols-outlined text-[16px]">record_voice_over</span>
+        <span>Cola do Apresentador · <span id="notes-speaker"></span> (<span id="notes-time"></span>)</span>
+      </div>
+      <button type="button" onclick="toggleNotes()" class="text-xs text-slate-400 hover:text-white">Fechar (N)</button>
+    </div>
+    <p id="notes-text" class="text-sm text-slate-200 leading-relaxed m-0"></p>
+  </aside>
+
+  <!-- =================================================================== -->
+  <!-- BARRA DE CONTROLE INFERIOR                                          -->
+  <!-- =================================================================== -->
+  <footer id="controls-bar" class="fixed bottom-0 left-0 right-0 h-[60px] bg-bg-card/95 backdrop-blur border-t border-line px-4 sm:px-6 flex items-center justify-between z-50">
+    <div class="flex items-center gap-3">
+      <span class="font-display font-bold text-sm text-white">tickets<span class="text-cyan-acc">pulse</span></span>
+      <span class="text-xs font-mono text-slate-400 hidden sm:inline" id="bar-speaker-badge"></span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-bg-elevated hover:bg-slate-700 border border-line text-xs font-semibold text-white inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span> Anterior
+      </button>
+      <span id="slide-counter" class="px-3 font-mono text-xs font-bold text-cyan-acc tabular-nums">1 / 10</span>
+      <button type="button" onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-brand hover:bg-blue-600 text-xs font-semibold text-white inline-flex items-center gap-1">
+        Próximo <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleTimer()" id="timer-btn" title="Iniciar/pausar cronômetro de 10 min" class="px-2.5 py-1.5 rounded-lg bg-bg-elevated border border-line font-mono text-xs text-teal-acc hover:border-teal-acc inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">timer</span>
+        <span id="timer-display">00:00</span>
+      </button>
+      <button type="button" onclick="toggleNotes()" title="Mostrar/ocultar falas (Tecla N)" class="px-2.5 py-1.5 rounded-lg bg-bg-elevated border border-line text-xs font-semibold text-slate-200 hover:border-cyan-acc inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">notes</span>
+        <span class="hidden md:inline">Notas (N)</span>
+      </button>
+      <button type="button" onclick="window.print()" title="Salvar slides em PDF" class="px-2.5 py-1.5 rounded-lg bg-bg-elevated border border-line text-xs font-semibold text-slate-200 hover:border-cyan-acc inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[15px]">picture_as_pdf</span>
+        <span class="hidden md:inline">PDF</span>
+      </button>
+      <button type="button" onclick="toggleFullscreen()" title="Tela cheia (F)" class="px-2.5 py-1.5 rounded-lg bg-bg-elevated border border-line text-xs font-semibold text-slate-200 hover:border-cyan-acc">
+        <span class="material-symbols-outlined text-[16px]">fullscreen</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    let timerInterval = null;
+    let elapsedSec = 0;
+
+    function renderSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      const active = slides[current];
+      const speaker = active.dataset.speaker || '';
+      const time = active.dataset.time || '';
+      const notes = active.dataset.notes || '';
+
+      document.getElementById('slide-counter').textContent = `${current + 1} / ${slides.length}`;
+      document.getElementById('progress-bar').style.width = `${((current + 1) / slides.length) * 100}%`;
+      document.getElementById('bar-speaker-badge').textContent = `· ${speaker} (${time})`;
+      document.getElementById('notes-speaker').textContent = speaker;
+      document.getElementById('notes-time').textContent = time;
+      document.getElementById('notes-text').textContent = notes;
+    }
+
+    function nextSlide() { renderSlide(current + 1); }
+    function prevSlide() { renderSlide(current - 1); }
+
+    function toggleNotes() {
+      document.getElementById('notes-drawer').classList.toggle('hidden');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      } else {
+        timerInterval = setInterval(() => {
+          elapsedSec += 1;
+          const m = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+          const s = String(elapsedSec % 60).padStart(2, '0');
+          const el = document.getElementById('timer-display');
+          el.textContent = `${m}:${s}`;
+          el.className = elapsedSec >= 600 ? 'text-orange-acc font-bold' : '';
+        }, 1000);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    renderSlide(0);
+  </script>
+</body>
+</html>

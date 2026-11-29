@@ -29,5 +29,6 @@ npm test
 ```
 
 ## Documentação e Apresentação
+- [Slides da Apresentação (10 min)](public/apresentacao.html) — também acessível em `http://localhost:3000/apresentacao.html`
 - [Documentação Final (Marco 2)](docs/DOCUMENTACAO_MARCO2.md)
 - [Roteiro da Apresentação (10–12 min)](docs/ROTEIRO_APRESENTACAO_MARCO2.md)
