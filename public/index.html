@@ -3,133 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tickets Pulse — Distributed Queue &amp; NoSQL Evaluation Dashboard</title>
+  <title>Tickets Pulse — Ingressos para Shows, Festivais e Grandes Eventos</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
-    /** @type {import('tailwindcss').Config} */
     globalThis.tailwind = globalThis.tailwind || {};
     globalThis.tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
+            'brand-blue': '#026CDF',
+            'brand-cyan': '#38BDF8',
             'accent-cyan': '#38BDF8',
             'accent-teal': '#2EC4B6',
             'accent-orange': '#F97316',
             'accent-purple': '#C084FC',
-            'light-primary': '#00668A',
-            'light-on-primary': '#FFFFFF',
-            'light-primary-container': '#38BDF8',
-            'light-on-primary-container': '#004965',
-            'light-secondary': '#006A62',
-            'light-on-secondary': '#FFFFFF',
-            'light-secondary-container': '#70F8E8',
-            'light-on-secondary-container': '#007168',
-            'light-tertiary': '#9D4300',
-            'light-on-tertiary': '#FFFFFF',
-            'light-tertiary-container': '#FF975D',
-            'light-on-tertiary-container': '#743000',
-            'light-error': '#BA1A1A',
-            'light-on-error': '#FFFFFF',
-            'light-error-container': '#FFDAD6',
-            'light-on-error-container': '#93000A',
-            'light-background': '#F9F9FF',
-            'light-on-background': '#1A1B21',
-            'light-surface': '#F9F9FF',
-            'light-surface-dim': '#D9D9E0',
-            'light-surface-bright': '#F9F9FF',
-            'light-surface-container-lowest': '#FFFFFF',
-            'light-surface-container-low': '#F3F3FA',
-            'light-surface-container': '#EDEDF4',
-            'light-surface-container-high': '#E8E7EF',
-            'light-surface-container-highest': '#E2E2E9',
-            'light-on-surface': '#1A1B21',
-            'light-surface-variant': '#D9E4ED',
-            'light-on-surface-variant': '#3E484F',
-            'light-outline': '#6E7980',
-            'light-outline-variant': '#BDC8D1',
-            'dark-primary': '#8ED5FF',
-            'dark-on-primary': '#00354A',
-            'dark-primary-container': '#38BDF8',
-            'dark-on-primary-container': '#004965',
-            'dark-secondary': '#4FDBCC',
-            'dark-on-secondary': '#003732',
-            'dark-secondary-container': '#00B1A3',
-            'dark-on-secondary-container': '#003D37',
-            'dark-tertiary': '#FFBF9E',
-            'dark-on-tertiary': '#552100',
-            'dark-tertiary-container': '#FF975D',
-            'dark-on-tertiary-container': '#743000',
-            'dark-error': '#FFB4AB',
-            'dark-on-error': '#690005',
-            'dark-error-container': '#93000A',
-            'dark-on-error-container': '#FFDAD6',
-            'dark-background': '#111318',
-            'dark-on-background': '#E2E2E9',
-            'dark-surface': '#111318',
-            'dark-surface-dim': '#111318',
-            'dark-surface-bright': '#37393F',
-            'dark-surface-container-lowest': '#0C0E13',
-            'dark-surface-container-low': '#1A1B21',
-            'dark-surface-container': '#1E2025',
-            'dark-surface-container-high': '#282A2F',
-            'dark-surface-container-highest': '#33353A',
-            'dark-on-surface': '#E2E2E9',
-            'dark-surface-variant': '#3E484F',
-            'dark-on-surface-variant': '#BDC8D1',
-            'dark-outline': '#87929A',
-            'dark-outline-variant': '#3E484F',
-          },
-          borderRadius: {
-            'sm': '4px',
-            'DEFAULT': '8px',
-            'md': '12px',
-            'lg': '16px',
-            'full': '9999px',
-          },
-          spacing: {
-            'gutter-xs': '4px',
-            'gutter-sm': '8px',
-            'gutter-md': '16px',
-            'gutter-lg': '24px',
-            'gutter-xl': '32px',
-            'section': '40px',
-            'page-margin': '24px',
+            'accent-pink': '#EC4899',
+            'dark-primary': '#38BDF8',
+            'dark-on-primary': '#002333',
+            'dark-background': '#0B0E14',
+            'dark-surface': '#11151E',
+            'dark-surface-container-lowest': '#090C11',
+            'dark-surface-container-low': '#151A24',
+            'dark-surface-container': '#1A202C',
+            'dark-surface-container-high': '#232B3A',
+            'dark-surface-container-highest': '#2D3748',
+            'dark-on-surface': '#F1F5F9',
+            'dark-on-surface-variant': '#94A3B8',
+            'dark-outline': '#64748B',
+            'dark-outline-variant': '#2A3446',
+            'dark-error': '#F87171',
+            'dark-error-container': '#450A0A',
+            'dark-on-error-container': '#FECACA',
           },
           fontFamily: {
-            'display': ['"Alata"', 'sans-serif'],
-            'headline': ['"Alata"', 'sans-serif'],
-            'title': ['"Instrument Sans"', 'sans-serif'],
-            'body': ['"Instrument Sans"', 'sans-serif'],
-            'label': ['"Instrument Sans"', 'sans-serif'],
+            'display': ['"Plus Jakarta Sans"', '"Alata"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', '"Alata"', 'sans-serif'],
+            'body': ['"Instrument Sans"', '"Plus Jakarta Sans"', 'sans-serif'],
             'mono': ['"Spline Sans Mono"', 'monospace'],
-          },
-          fontSize: {
-            'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
-            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
-            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
-            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
-            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
-            'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-            'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-          },
-          transitionDuration: {
-            'state-change': '120ms',
-            'surface-enter': '200ms',
-          },
-          transitionTimingFunction: {
-            'state-change': 'ease-out',
-            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
           },
         },
       },
     };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined {
@@ -143,61 +60,79 @@
       direction: ltr;
       vertical-align: middle;
     }
+    .hero-mesh {
+      background-image:
+        radial-gradient(at 80% 20%, rgba(56, 189, 248, 0.25) 0px, transparent 50%),
+        radial-gradient(at 15% 80%, rgba(236, 72, 153, 0.22) 0px, transparent 50%),
+        linear-gradient(135deg, #0D1321 0%, #151F38 50%, #0F172A 100%);
+    }
+    .ticket-notch {
+      position: relative;
+    }
+    .ticket-notch::before,
+    .ticket-notch::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #0B0E14;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .ticket-notch::before { left: -9px; }
+    .ticket-notch::after { right: -9px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0E14; }
+    ::-webkit-scrollbar-thumb { background: #2A3446; border-radius: 999px; }
   </style>
 </head>
-<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+<body class="bg-dark-background text-dark-on-surface font-body antialiased selection:bg-brand-blue selection:text-white">
   <div class="min-h-screen flex flex-col">
 
-    <!-- Top Navigation Bar (Stitch Design) -->
-    <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
-      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+    <!-- =================================================================== -->
+    <!-- GLOBAL TOP NAVBAR (Estilo Ticketmaster / Ingresse)                  -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 bg-dark-surface/90 backdrop-blur-md border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
 
-        <!-- Brand Identity -->
-        <div class="flex items-center gap-gutter-md">
-          <div class="w-9 h-9 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-accent-cyan">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+        <!-- Logo -->
+        <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="switchMainTab('ux'); window.scrollTo({ top: 0, behavior: 'smooth' })">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-blue to-accent-cyan flex items-center justify-center text-white shadow-lg shadow-brand-blue/25">
+            <span class="material-symbols-outlined text-[22px]">confirmation_number</span>
           </div>
-          <div class="flex flex-col">
-            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Tickets Pulse</span>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NoSQL Distributed Queue · Marco 2</span>
-          </div>
-        </div>
-
-        <!-- Primary Navigation Tabs (User Experience vs Professor Evaluation) -->
-        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
-          <div role="tablist" aria-label="Dashboard perspectives" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
-            <button role="tab" id="tab-ux" type="button" aria-selected="true" aria-controls="panel-ux" tabindex="0" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
-              <span class="font-body text-label-lg">User Experience</span>
-            </button>
-            <button role="tab" id="tab-prof" type="button" aria-selected="false" aria-controls="panel-prof" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
-              <span class="font-body text-label-lg">Professor Evaluation</span>
-              <span id="nav-log-badge" class="px-1.5 py-0.5 rounded-full bg-dark-surface-container-highest text-accent-cyan font-mono text-mono-sm">0</span>
-            </button>
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-extrabold text-lg tracking-tight text-white">tickets<span class="text-accent-cyan">pulse</span></span>
+            <span class="text-[11px] text-dark-on-surface-variant font-medium hidden sm:block">Shows, Festivais &amp; Esportes</span>
           </div>
         </div>
 
-        <!-- Live Cluster Status + Event & Active User Selector -->
-        <div class="flex flex-wrap items-center gap-gutter-sm">
-          <div id="dbBadges" class="hidden xl:inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
-            <span class="w-2 h-2 rounded-full bg-accent-teal" aria-hidden="true"></span>
-            <span id="header-throughput" class="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">15,420 req/s</span>
-          </div>
+        <!-- Mode Switcher: Site de Eventos vs Avaliação do Professor -->
+        <nav role="tablist" aria-label="Modo de visualização" class="inline-flex items-center p-1 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant">
+          <button role="tab" id="tab-ux" type="button" aria-selected="true" onclick="switchMainTab('ux')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-brand-blue text-white font-semibold text-sm transition-all shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">local_activity</span>
+            <span>Eventos</span>
+          </button>
+          <button role="tab" id="tab-prof" type="button" aria-selected="false" onclick="switchMainTab('prof')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-dark-on-surface-variant hover:text-white font-semibold text-sm transition-all">
+            <span class="material-symbols-outlined text-[18px]">terminal</span>
+            <span>Avaliação do Professor</span>
+            <span id="nav-log-badge" class="px-1.5 py-0.5 rounded-full bg-dark-surface-container-high text-accent-cyan font-mono text-[11px]">0</span>
+          </button>
+        </nav>
 
-          <!-- Event Selector -->
-          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
-            <span class="material-symbols-outlined text-body-md text-accent-teal" aria-hidden="true">stadium</span>
-            <select id="eventSelect" aria-label="Selecionar Evento" class="bg-transparent border-none py-0 pl-1 pr-6 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer"></select>
-          </div>
+        <!-- Account & My Tickets (Consumer-friendly) -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" onclick="openMyTickets()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dark-surface-container hover:bg-dark-surface-container-high border border-dark-outline-variant text-sm font-medium text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-accent-teal">wallet</span>
+            <span>Meus Ingressos</span>
+            <span id="my-tickets-pill" class="px-1.5 py-0.2 rounded-full bg-accent-teal/20 text-accent-teal text-xs font-bold">0</span>
+          </button>
 
-          <!-- User Persona Selector + Quick Create User -->
-          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
-            <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">person</span>
-            <select id="userSelect" aria-label="Selecionar Usuário" class="bg-transparent border-none py-0 pl-1 pr-6 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer"></select>
-            <button type="button" onclick="createNewUserPrompt()" title="Cadastrar novo usuário no MongoDB" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-surface-container-high border border-dark-outline-variant font-mono text-mono-sm text-accent-cyan hover:border-accent-cyan transition-colors">
-              <span class="material-symbols-outlined text-body-sm">person_add</span>
-              <span>+User</span>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+            <span class="w-6 h-6 rounded-full bg-brand-blue/20 text-accent-cyan flex items-center justify-center text-xs font-bold" id="user-avatar-initials">VZ</span>
+            <select id="userSelect" aria-label="Conta logada" class="bg-transparent border-none py-0.5 pl-0.5 pr-6 text-sm font-medium text-dark-on-surface focus:ring-0 cursor-pointer max-w-[165px]"></select>
+            <button type="button" onclick="createNewUserPrompt()" title="Criar nova conta" class="p-1 rounded hover:bg-dark-surface-container-high text-dark-on-surface-variant hover:text-accent-cyan transition-colors">
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
             </button>
           </div>
         </div>
@@ -205,472 +140,573 @@
       </div>
     </header>
 
-    <!-- Main Workspace -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+    <!-- =================================================================== -->
+    <!-- ABA 1: SITE DE EVENTOS (EXPERIÊNCIA REAL TIPO TICKETMASTER/INGRESSE)-->
+    <!-- =================================================================== -->
+    <main id="panel-ux" role="tabpanel" aria-labelledby="tab-ux" class="flex-1 flex flex-col">
 
-      <!-- =================================================================== -->
-      <!-- PANEL 1: USER EXPERIENCE (Ticket Purchase Interface from Stitch)    -->
-      <!-- =================================================================== -->
-      <section role="tabpanel" id="panel-ux" aria-labelledby="tab-ux" tabindex="0" class="flex flex-col gap-gutter-lg">
-
-        <!-- Event & Virtual Queue Status Banner -->
-        <article data-component-id="card-outlined" class="p-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
-          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
-            <div class="flex flex-wrap items-center gap-gutter-sm">
-              <span id="queue-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-accent-teal font-mono text-mono-sm">
-                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
-                <span id="queue-status-text">Queue Ready</span>
-              </span>
-              <span id="event-meta-line" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Carregando evento...</span>
+      <!-- HERO DESTAQUE DO EVENTO SELECIONADO -->
+      <section id="hero-section" class="hero-mesh border-b border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-12">
+          <!-- Barra de busca e categorias (Estilo Ingresse) -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div class="relative flex-1 max-w-md">
+              <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+              <input id="eventSearchInput" type="search" placeholder="Buscar shows, festivais, conferências ou estádios..." oninput="renderEventCards()" class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-dark-surface/80 backdrop-blur border border-dark-outline-variant text-sm text-white placeholder:text-dark-on-surface-variant focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan">
             </div>
-            <h1 id="event-title-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-              Festival Pulse Brasília 2026
-            </h1>
-            <p id="queue-helper-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Adicione sua sessão na fila virtual ordenada por timestamp (Redis Sorted Set) ou selecione um setor abaixo para travar seu ingresso com TTL.
-            </p>
-            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
-              <button type="button" onclick="enterQueue()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm hover:opacity-90 transition-opacity">
-                <span class="material-symbols-outlined text-body-md">login</span>
-                <span>Entrar na Fila (ZADD)</span>
-              </button>
-              <button type="button" onclick="burstQueue()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm hover:border-accent-cyan transition-colors">
-                <span class="material-symbols-outlined text-body-md text-accent-cyan">bolt</span>
-                <span>Simulate Spike (+15 Users)</span>
-              </button>
-              <button id="btn-expire-ttl" type="button" onclick="expireActiveReservation()" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-error-container/50 border border-dark-error text-dark-on-error-container font-body text-label-sm hover:opacity-90 transition-opacity">
-                <span class="material-symbols-outlined text-body-md">timer_off</span>
-                <span>Forçar Expiração do TTL (INCRBY)</span>
-              </button>
+
+            <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+              <button type="button" onclick="setCategoryFilter('ALL', this)" class="cat-btn px-3.5 py-1.5 rounded-full bg-white text-slate-900 font-semibold text-xs transition-all">Todos os eventos</button>
+              <button type="button" onclick="setCategoryFilter('Música', this)" class="cat-btn px-3.5 py-1.5 rounded-full bg-dark-surface/70 border border-dark-outline-variant text-dark-on-surface-variant hover:text-white font-semibold text-xs transition-all">Shows &amp; Festivais</button>
+              <button type="button" onclick="setCategoryFilter('Conferência', this)" class="cat-btn px-3.5 py-1.5 rounded-full bg-dark-surface/70 border border-dark-outline-variant text-dark-on-surface-variant hover:text-white font-semibold text-xs transition-all">Tech &amp; Conferências</button>
+              <button type="button" onclick="setCategoryFilter('Esportes', this)" class="cat-btn px-3.5 py-1.5 rounded-full bg-dark-surface/70 border border-dark-outline-variant text-dark-on-surface-variant hover:text-white font-semibold text-xs transition-all">Esportes</button>
             </div>
           </div>
 
-          <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md">
-            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-body text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Queue Rank</span>
-              <span id="banner-queue-rank" class="font-mono text-headline-md tabular-nums text-accent-cyan">-- / 0</span>
-              <span id="banner-queue-sub" class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">ZRANK fila:evento</span>
-            </div>
-
-            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-body text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Reservation TTL</span>
-              <span id="ttl-countdown" class="font-mono text-headline-md tabular-nums text-accent-orange">10:00</span>
-              <span id="banner-ttl-sub" class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">EXPIRE reserva 600</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Main Ticket Purchase Grid (Stitch Screen 1 & 2 Combined) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-
-          <!-- Left Column (7 cols): Stage Schematic + Sector Selection + Quantity & Attendee + Issued Passes -->
-          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
-
-            <!-- 1. Interactive Venue Map & Sector Cards -->
-            <article class="p-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
-              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <div class="flex flex-col gap-gutter-xs">
-                  <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">1. Select Venue Sector</h2>
-                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Catálogo semiestruturado no MongoDB · Estoque atômico no Redis</span>
-                </div>
-                <span id="total-remaining-label" class="font-mono text-mono-sm text-accent-teal tabular-nums">-- seats open</span>
-              </header>
-
-              <!-- Stage + Bowl Schematic (from Stitch Screen 2) -->
-              <div class="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
-                <div class="w-full py-gutter-sm rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-center">
-                  <span class="font-mono text-mono-sm uppercase tracking-wider text-accent-cyan">Main Stage · 360° Production</span>
-                </div>
-
-                <div id="sector-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm items-stretch">
-                  <!-- Populated dynamically from /api/events -->
-                </div>
-              </div>
-            </article>
-
-            <!-- 2. Quantity, Lock Reservation & Anti-Fraud Telemetry Inputs -->
-            <article class="p-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
-              <header class="flex flex-wrap items-center justify-between gap-gutter-md">
-                <div class="flex flex-col gap-gutter-xs">
-                  <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">2. Quantity &amp; Session Fingerprint</h2>
-                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max 6 tickets · Lock atomic stock in Redis &amp; bind device/card in Neo4j</span>
-                </div>
-                <div class="flex items-center gap-gutter-sm">
-                  <button id="qty-dec" type="button" aria-label="Decrease ticket quantity" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
-                    <span class="material-symbols-outlined text-title-md">remove</span>
-                  </button>
-                  <span id="qty-value" class="w-10 text-center font-mono text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface">2</span>
-                  <button id="qty-inc" type="button" aria-label="Increase ticket quantity" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
-                    <span class="material-symbols-outlined text-title-md">add</span>
-                  </button>
-                </div>
-              </header>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <label class="flex flex-col gap-gutter-xs">
-                  <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Device Fingerprint (Neo4j Node)</span>
-                  <input id="deviceInput" type="text" value="dev-notebook-victor" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-accent-cyan">
-                </label>
-                <label class="flex flex-col gap-gutter-xs">
-                  <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Payment Card Hash (Neo4j Node)</span>
-                  <input id="cardInput" type="text" value="card-hash-5555" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-accent-cyan">
-                </label>
+          <!-- Hero Content -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="hero-category-badge" class="px-3 py-1 rounded-full bg-brand-blue/25 border border-brand-blue/50 text-accent-cyan text-xs font-bold uppercase tracking-wide">Música / Festival</span>
+                <span id="hero-lote-badge" class="px-3 py-1 rounded-full bg-accent-orange/20 border border-accent-orange/40 text-orange-300 text-xs font-semibold">3º Lote Virada</span>
+                <span id="hero-age-badge" class="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-medium">18 anos</span>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
-                <span id="user-persona-hint" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sessão legítima configurada.</span>
-                <button type="button" onclick="createReservation()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-accent-orange text-accent-orange font-body text-label-sm hover:bg-accent-orange hover:text-dark-on-primary transition-colors">
-                  <span class="material-symbols-outlined text-body-md">timer</span>
-                  <span>Travar Reserva no Redis (DECRBY + TTL 10m)</span>
-                </button>
-              </div>
-            </article>
+              <h1 id="hero-event-title" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
+                Festival Pulse Brasília 2026
+              </h1>
 
-            <!-- 3. Issued Passes & P2P Transfer (MongoDB + Neo4j) -->
-            <article class="p-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
-              <header class="flex items-center justify-between gap-gutter-sm">
-                <div class="flex flex-col gap-gutter-xs">
-                  <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Issued Digital Passes &amp; Transfer</h2>
-                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Documentos emitidos no MongoDB · Transferir cria aresta TRANSFERIU_PARA no Neo4j</span>
-                </div>
-                <span id="tickets-count-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-accent-teal">0 passes</span>
-              </header>
-              <div id="tickets-list" class="flex flex-col gap-gutter-sm max-h-72 overflow-y-auto">
-                <!-- Populated dynamically from /api/tickets -->
-              </div>
-            </article>
-
-          </div>
-
-          <!-- Right Column (5 cols): Payment & Checkout Summary + Active Queue List -->
-          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
-            <article data-component-id="card-action" class="p-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
-              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
-                <div class="flex flex-col gap-gutter-xs">
-                  <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">3. Payment &amp; Checkout</h2>
-                  <span id="checkout-redis-key" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Key: reserva:usr-victor · Status: aguardando</span>
-                </div>
-                <span class="material-symbols-outlined text-headline-md text-accent-cyan" aria-hidden="true">receipt_long</span>
-              </header>
-
-              <!-- Line Items -->
-              <div class="flex flex-col gap-gutter-sm">
-                <div class="flex items-center justify-between gap-gutter-md">
-                  <span id="summary-item-label" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">2 × Pista Comum</span>
-                  <span id="summary-subtotal" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">R$ 440.00</span>
-                </div>
-                <div class="flex items-center justify-between gap-gutter-md">
-                  <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Platform &amp; Queue Fee (Included)</span>
-                  <span id="summary-fee" class="font-mono text-mono-md tabular-nums text-accent-teal">R$ 0.00</span>
-                </div>
-                <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
-                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Total Due</span>
-                  <span id="summary-total" class="font-mono text-headline-md tabular-nums text-light-primary dark:text-dark-primary">R$ 440.00</span>
-                </div>
-              </div>
-
-              <!-- Payment Method Switcher (Stitch Screen 2) -->
-              <div class="flex flex-col gap-gutter-sm">
-                <div role="tablist" aria-label="Payment method" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
-                  <button role="tab" id="pay-tab-card" type="button" aria-selected="true" class="pay-tab px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary transition-colors">
-                    <span class="font-body text-label-lg">Credit Card</span>
-                  </button>
-                  <button role="tab" id="pay-tab-pix" type="button" aria-selected="false" class="pay-tab px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
-                    <span class="font-body text-label-lg">Instant PIX</span>
-                  </button>
-                </div>
-
-                <div id="pay-panel-card" class="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-title-md text-accent-cyan">credit_card</span>
-                    <div class="flex flex-col">
-                      <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Visa Corporate •••• 4821</span>
-                      <span id="card-hash-preview" class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">Hash: card-hash-5555</span>
-                    </div>
-                  </div>
-                  <span class="font-mono text-mono-sm text-accent-teal">Instant Auth</span>
-                </div>
-
-                <div id="pay-panel-pix" hidden class="hidden p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant items-center justify-between gap-gutter-md">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-title-md text-accent-teal">qr_code_2</span>
-                    <div class="flex flex-col">
-                      <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">PIX Instant Settlement</span>
-                      <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">Dynamic QR generated on confirm</span>
-                    </div>
-                  </div>
-                  <span class="font-mono text-mono-sm text-accent-teal">0s settle</span>
-                </div>
-              </div>
-
-              <!-- Confirmation Banner -->
-              <div id="checkout-confirmed-box" class="hidden p-gutter-md rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-accent-teal flex flex-col gap-gutter-xs">
-                <div class="flex items-center gap-gutter-sm text-accent-teal">
-                  <span class="material-symbols-outlined text-title-md">check_circle</span>
-                  <span class="font-title text-title-md">Persisted across 4 NoSQL Engines</span>
-                </div>
-                <p id="checkout-confirmed-detail" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Table: compras_por_evento (Cassandra) + ingressos (MongoDB) + Grafo (Neo4j). Switch to Professor Evaluation to inspect.
-                </p>
-              </div>
-
-              <footer class="pt-gutter-sm flex flex-col gap-gutter-sm">
-                <button id="btn-confirm-purchase" type="button" onclick="doCheckout()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-cyan transition-opacity">
-                  <span class="material-symbols-outlined text-title-md">lock</span>
-                  <span id="confirm-btn-label" class="font-body text-label-lg">Confirm &amp; Pay R$ 440.00</span>
-                </button>
-                <span class="text-center font-mono text-mono-sm text-light-outline dark:text-dark-outline">
-                  DECRBY estoque + INSERT compras_por_evento + MERGE Neo4j
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-300">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px] text-accent-cyan">calendar_month</span>
+                  <span id="hero-event-date">12 de dez. de 2026 · 20:00</span>
                 </span>
-              </footer>
-            </article>
-
-            <!-- Live Virtual Queue Snapshot Card -->
-            <article class="p-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
-              <header class="flex items-center justify-between gap-gutter-sm">
-                <div class="flex flex-col">
-                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Virtual Queue Live Ranking</span>
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Redis Sorted Set (ZRANGE WITHSCORES)</span>
-                </div>
-                <span id="queue-count-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-accent-cyan">0 waiting</span>
-              </header>
-              <div id="queue-list-box" class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant max-h-56 overflow-y-auto font-mono text-mono-sm">
-                <!-- Populated dynamically from /api/queue/:eventoId -->
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px] text-accent-cyan">location_on</span>
+                  <span id="hero-event-venue">Arena BRB Mané Garrincha — Brasília/DF</span>
+                </span>
               </div>
-            </article>
-          </div>
 
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" onclick="scrollToBuySection()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-brand-blue/30 transition-all">
+                  <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+                  <span>Escolher Setor e Ingressos</span>
+                </button>
+                <button type="button" onclick="enterQueue()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm backdrop-blur transition-all">
+                  <span class="material-symbols-outlined text-[19px] text-accent-teal">groups</span>
+                  <span id="hero-queue-cta">Entrar na Fila Virtual</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Hero Card: Preço Inicial + Status da Sala de Espera -->
+            <div class="lg:col-span-4">
+              <div class="p-5 rounded-2xl bg-dark-surface/85 backdrop-blur-md border border-white/10 shadow-2xl flex flex-col gap-4">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <span class="text-xs text-dark-on-surface-variant uppercase font-semibold tracking-wider">Ingressos a partir de</span>
+                    <div id="hero-min-price" class="font-display font-extrabold text-3xl text-white mt-0.5">R$ 220,00</div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Vendas Abertas
+                  </span>
+                </div>
+
+                <!-- Status amigável da fila virtual (sem jargão técnico) -->
+                <div id="consumer-queue-card" class="p-3.5 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[22px] text-accent-cyan">schedule</span>
+                    <div class="flex flex-col">
+                      <span id="consumer-queue-title" class="text-sm font-semibold text-white">Fila Virtual Ativa</span>
+                      <span id="consumer-queue-sub" class="text-xs text-dark-on-surface-variant">12 pessoas na sala de espera</span>
+                    </div>
+                  </div>
+                  <span id="consumer-queue-pos-pill" class="hidden px-2.5 py-1 rounded-lg bg-accent-cyan/20 text-accent-cyan font-bold text-xs">#1</span>
+                </div>
+
+                <div id="hero-rules-list" class="flex flex-wrap gap-1.5 text-[11px] text-slate-300"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- PANEL 2: PROFESSOR EVALUATION (Stitch Screen 1 Panel 2 + Screen 3)  -->
-      <!-- =================================================================== -->
-      <section role="tabpanel" id="panel-prof" aria-labelledby="tab-prof" tabindex="0" hidden class="hidden flex-col gap-gutter-lg">
+      <!-- CONTEÚDO PRINCIPAL DO SITE -->
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-10">
 
-        <!-- Top Telemetry KPI Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-          <article class="h-full p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="font-body text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Peak Throughput</span>
-              <span class="material-symbols-outlined text-title-md text-accent-cyan">speed</span>
+        <!-- 1. CATÁLOGO DE EVENTOS EM DESTAQUE (Cards estilo Ingresse / Ticketmaster) -->
+        <section>
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-display font-bold text-xl text-white">Eventos em Destaque</h2>
+              <p class="text-sm text-dark-on-surface-variant">Selecione um evento para ver setores disponíveis e comprar seus ingressos</p>
             </div>
-            <span id="kpi-throughput" class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">15,420 req/s</span>
-            <span class="font-mono text-mono-sm text-accent-teal">100k users · 50k tickets</span>
-          </article>
-
-          <article class="h-full p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="font-body text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Redis Key-Value</span>
-              <span class="material-symbols-outlined text-title-md text-accent-orange">memory</span>
-            </div>
-            <span class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">0.84 ms</span>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ZADD / ZRANK / DECRBY / TTL</span>
-          </article>
-
-          <article class="h-full p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="font-body text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Cassandra Wide-Column</span>
-              <span class="material-symbols-outlined text-title-md text-accent-teal">storage</span>
-            </div>
-            <span id="kpi-purchases-count" class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">4.20 ms</span>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Query-First: compras_por_evento</span>
-          </article>
-
-          <article class="h-full p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="font-body text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Neo4j Anti-Fraud Alerts</span>
-              <span class="material-symbols-outlined text-title-md text-accent-purple">hub</span>
-            </div>
-            <span id="kpi-fraud-count" class="font-mono text-headline-lg tabular-nums text-accent-orange">0 rings</span>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shared Device &amp; Card Graph</span>
-          </article>
-        </div>
-
-        <!-- Polyglot NoSQL Architecture & Data Flow (4 NoSQL Families) -->
-        <article class="p-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg">
-          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Polyglot NoSQL Architecture &amp; Data Flow (4 Families)</h2>
-              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Redis absorve fila e reservas com TTL (Chave-Valor); MongoDB armazena catálogo e ingressos (Documentos); Cassandra grava histórico particionado por evento (Wide-Column); Neo4j detecta anéis de cambismo (Grafos).
-              </p>
-            </div>
-            <div class="flex items-center gap-gutter-sm">
-              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-accent-cyan">Consistent Hashing</span>
-              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-accent-teal">BASE + Query-First</span>
-            </div>
-          </header>
-
-          <!-- 4-Family Topology Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-accent-orange flex flex-col justify-between gap-gutter-sm">
-              <div class="flex items-center justify-between text-accent-orange">
-                <span class="font-body text-label-sm uppercase">1. Key-Value</span>
-                <span class="font-mono text-mono-sm">AP · BASE</span>
-              </div>
-              <div>
-                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Redis Cluster</span>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ZSET (Fila) · HASH+TTL · DECRBY</span>
-              </div>
-            </div>
-
-            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-accent-cyan flex flex-col justify-between gap-gutter-sm">
-              <div class="flex items-center justify-between text-accent-cyan">
-                <span class="font-body text-label-sm uppercase">2. Documents</span>
-                <span class="font-mono text-mono-sm">JSON Schema</span>
-              </div>
-              <div>
-                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">MongoDB</span>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">eventos · usuarios · ingressos</span>
-              </div>
-            </div>
-
-            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-accent-teal flex flex-col justify-between gap-gutter-sm">
-              <div class="flex items-center justify-between text-accent-teal">
-                <span class="font-body text-label-sm uppercase">3. Wide-Column</span>
-                <span class="font-mono text-mono-sm">QUORUM</span>
-              </div>
-              <div>
-                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Cassandra Ring</span>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">compras_por_evento · auditoria</span>
-              </div>
-            </div>
-
-            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-accent-purple flex flex-col justify-between gap-gutter-sm">
-              <div class="flex items-center justify-between text-accent-purple">
-                <span class="font-body text-label-sm uppercase">4. Graph DB</span>
-                <span class="font-mono text-mono-sm">Cypher</span>
-              </div>
-              <div>
-                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Neo4j Anti-Fraud</span>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">USOU_DISPOSITIVO · PAGOU_COM</span>
-              </div>
-            </div>
+            <span id="catalog-count-label" class="text-xs font-semibold text-dark-on-surface-variant">4 eventos disponíveis</span>
           </div>
 
-          <!-- Live Neo4j Fraud Rings & Cassandra Query-First Partition Data -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
-            <!-- Neo4j Anti-Fraud Detection -->
-            <div class="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="font-title text-title-md text-accent-purple">Neo4j Fraud Ring Detection &amp; Graph Edges</span>
-                <span id="graph-nodes-edges-count" class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">0 nodes · 0 edges</span>
-              </div>
-              <div id="fraud-alerts-list" class="flex flex-col gap-gutter-xs"></div>
-              <div id="graph-edges-list" class="flex flex-col gap-1 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant max-h-36 overflow-y-auto pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
-            </div>
-
-            <!-- Cassandra Partition Table Rows -->
-            <div class="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="font-title text-title-md text-accent-teal">Cassandra Partition: compras_por_evento</span>
-                <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">CLUSTERING ORDER BY comprado_em DESC</span>
-              </div>
-              <div id="cassandra-purchases-list" class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-mono text-mono-sm max-h-52 overflow-y-auto"></div>
-            </div>
+          <div id="events-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Populated dynamically -->
           </div>
-        </article>
+        </section>
 
-        <!-- Backend Interaction Logs + Trace Inspector (Stitch Screen 3) -->
-        <div class="flex flex-col gap-gutter-md">
-          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-            <div class="flex flex-wrap items-center gap-gutter-md">
-              <div class="relative min-w-72">
-                <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline absolute left-3 top-2.5">search</span>
-                <input id="log-search" type="text" placeholder="Filter by key, command, or user..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:outline-none focus:border-accent-cyan">
+        <!-- 2. SELEÇÃO DE SETORES E CHECKOUT (ESTILO TICKETMASTER) -->
+        <section id="buy-section" class="scroll-mt-20">
+          <!-- Banner de Reserva no Carrinho (só aparece quando o cliente reservou ingressos) -->
+          <div id="consumer-reservation-banner" class="hidden mb-5 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]">timer</span>
               </div>
-
-              <div role="tablist" aria-label="Filter logs by engine" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
-                <button type="button" data-engine="ALL" class="engine-tab px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-body text-label-sm">All</button>
-                <button type="button" data-engine="REDIS" class="engine-tab px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Redis</button>
-                <button type="button" data-engine="MONGO" class="engine-tab px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">MongoDB</button>
-                <button type="button" data-engine="CASSANDRA" class="engine-tab px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Cassandra</button>
-                <button type="button" data-engine="NEO4J" class="engine-tab px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm">Neo4j</button>
+              <div>
+                <div class="text-sm font-bold text-amber-200">Seus ingressos estão garantidos temporariamente!</div>
+                <div id="consumer-res-text" class="text-xs text-amber-100/80">2× Pista Comum reservados para sua conta. Conclua o pagamento antes do tempo acabar.</div>
               </div>
             </div>
-
-            <div class="flex items-center gap-gutter-md">
-              <span id="log-count-label" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing 0 events</span>
-              <button type="button" onclick="burstQueue()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors">
-                <span class="material-symbols-outlined text-title-md">bolt</span>
-                <span class="font-body text-label-lg">Simulate Spike</span>
+            <div class="flex items-center gap-3">
+              <div class="px-3.5 py-1.5 rounded-xl bg-dark-surface border border-amber-500/40 font-mono font-bold text-lg text-amber-300 tabular-nums" id="consumer-ttl-timer">10:00</div>
+              <button type="button" onclick="expireActiveReservation()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-400/40 text-xs font-semibold text-slate-300 hover:text-red-200 transition-colors">
+                Liberar reserva
               </button>
             </div>
           </div>
 
-          <!-- 2-Column Split: Log Stream Table (8 cols) + Trace Inspector (4 cols) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-            <div class="lg:col-span-8">
-              <div class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container overflow-x-auto max-h-[460px] overflow-y-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead class="sticky top-0 bg-light-surface-container-high dark:bg-dark-surface-container-high border-b border-light-outline-variant dark:border-dark-outline-variant">
-                    <tr>
-                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm uppercase">Timestamp</th>
-                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm uppercase">Engine</th>
-                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm uppercase">Command / Query</th>
-                      <th scope="col" class="px-gutter-md py-gutter-sm text-right text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm uppercase">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody id="stream-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
-                </table>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Esquerda (7 cols): Mapa do Palco + Setores -->
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              <div class="p-6 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col gap-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="font-display font-bold text-xl text-white">Escolha o Setor</h2>
+                    <p id="buy-event-subtitle" class="text-sm text-dark-on-surface-variant">Arena BRB Mané Garrincha — Brasília/DF</p>
+                  </div>
+                  <span id="buy-total-open" class="text-xs font-semibold px-3 py-1 rounded-full bg-dark-surface-container text-accent-teal">Carregando disponibilidade...</span>
+                </div>
+
+                <!-- Mapa Esquemático do Palco -->
+                <div class="p-5 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col gap-4">
+                  <div class="w-3/4 mx-auto py-2.5 rounded-b-3xl bg-gradient-to-r from-brand-blue/30 via-accent-cyan/30 to-brand-blue/30 border border-accent-cyan/40 text-center">
+                    <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-accent-cyan">Palco Principal / Campo</span>
+                  </div>
+
+                  <div id="sector-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Setores renderizados dinamicamente -->
+                  </div>
+                </div>
+
+                <!-- Controle de Quantidade -->
+                <div class="p-4 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <div class="font-semibold text-sm text-white">Quantidade de Ingressos</div>
+                    <div class="text-xs text-dark-on-surface-variant">Limite de até 6 ingressos por CPF neste evento</div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button id="qty-dec" type="button" aria-label="Diminuir quantidade" class="w-9 h-9 rounded-lg bg-dark-surface-container hover:bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center text-white transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">remove</span>
+                    </button>
+                    <span id="qty-value" class="w-8 text-center font-display font-bold text-lg text-white tabular-nums">2</span>
+                    <button id="qty-inc" type="button" aria-label="Aumentar quantidade" class="w-9 h-9 rounded-lg bg-dark-surface-container hover:bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center text-white transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">add</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- Right (4 cols): Trace & Payload Inspector -->
-            <div class="lg:col-span-4">
-              <article class="p-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
-                <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
-                  <div class="flex flex-col gap-gutter-xs">
-                    <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Trace Inspector</h2>
-                    <span id="trace-id-label" class="font-mono text-mono-sm text-accent-cyan">Clique em um comando ao lado</span>
+            <!-- Direita (5 cols): Resumo do Pedido & Pagamento -->
+            <div class="lg:col-span-5">
+              <div class="p-6 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col gap-5 sticky top-20">
+                <div class="flex items-center justify-between pb-4 border-b border-dark-outline-variant">
+                  <div>
+                    <h2 class="font-display font-bold text-lg text-white">Resumo do Pedido</h2>
+                    <p id="checkout-buyer-name" class="text-xs text-dark-on-surface-variant">Comprador: Victor Zainote</p>
                   </div>
-                  <span id="trace-engine-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-accent-orange">NOSQL</span>
-                </header>
+                  <span class="material-symbols-outlined text-[24px] text-accent-cyan">shopping_bag</span>
+                </div>
 
-                <div class="flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between gap-gutter-sm">
-                    <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Target Node</span>
-                    <span id="trace-node" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">cluster-node-01</span>
+                <!-- Itens do pedido -->
+                <div class="flex flex-col gap-2.5 text-sm">
+                  <div class="flex items-center justify-between">
+                    <span id="summary-item-label" class="text-slate-200 font-medium">2 × Pista Comum</span>
+                    <span id="summary-subtotal" class="font-semibold text-white tabular-nums">R$ 440,00</span>
                   </div>
-                  <div class="flex items-center justify-between gap-gutter-sm">
-                    <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CAP / Consistency</span>
-                    <span id="trace-cap" class="font-mono text-mono-sm text-accent-teal">AP · BASE</span>
+                  <div class="flex items-center justify-between text-dark-on-surface-variant">
+                    <span>Taxa de conveniência</span>
+                    <span class="text-emerald-400 font-semibold">Grátis</span>
+                  </div>
+                  <div class="flex items-center justify-between text-dark-on-surface-variant">
+                    <span>Entrega digital (App / QR Code)</span>
+                    <span class="text-slate-300">Imediata</span>
+                  </div>
+                  <div class="pt-3 mt-1 border-t border-dark-outline-variant flex items-center justify-between">
+                    <span class="font-bold text-base text-white">Total a pagar</span>
+                    <span id="summary-total" class="font-display font-extrabold text-2xl text-accent-cyan tabular-nums">R$ 440,00</span>
                   </div>
                 </div>
 
-                <div class="flex flex-col gap-gutter-xs">
-                  <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Executed Command / CQL / Cypher</span>
-                  <pre class="p-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto whitespace-pre-wrap break-all leading-relaxed"><code id="trace-payload">Selecione uma linha na tabela para inspecionar o comando NoSQL executado.</code></pre>
+                <!-- Forma de Pagamento -->
+                <div class="flex flex-col gap-3">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-dark-on-surface-variant">Forma de pagamento</span>
+                  <div role="tablist" class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant">
+                    <button id="pay-tab-card" type="button" onclick="switchPayTab('card')" class="py-2 px-3 rounded-lg bg-dark-surface-container-high text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                      <span class="material-symbols-outlined text-[16px]">credit_card</span>
+                      Cartão de Crédito
+                    </button>
+                    <button id="pay-tab-pix" type="button" onclick="switchPayTab('pix')" class="py-2 px-3 rounded-lg text-dark-on-surface-variant hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+                      <span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+                      PIX Instantâneo
+                    </button>
+                  </div>
+
+                  <div id="pay-panel-card" class="p-3.5 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <span class="material-symbols-outlined text-[22px] text-accent-cyan">credit_card</span>
+                      <div class="flex flex-col">
+                        <span class="text-sm font-semibold text-white">Cartão Salvo •••• <span id="consumer-card-last4">5555</span></span>
+                        <span class="text-xs text-dark-on-surface-variant">Em até 6x sem juros · Aprovação imediata</span>
+                      </div>
+                    </div>
+                    <span class="text-xs font-semibold text-emerald-400">Verificado</span>
+                  </div>
+
+                  <div id="pay-panel-pix" class="hidden p-3.5 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <span class="material-symbols-outlined text-[22px] text-accent-teal">qr_code_2</span>
+                      <div class="flex flex-col">
+                        <span class="text-sm font-semibold text-white">Pagamento via PIX</span>
+                        <span class="text-xs text-dark-on-surface-variant">Liberação instantânea dos ingressos</span>
+                      </div>
+                    </div>
+                    <span class="text-xs font-semibold text-accent-teal">0s</span>
+                  </div>
                 </div>
 
-                <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
-                  <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Architectural Justification</span>
-                  <p id="trace-note" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">
-                    Cada operação é roteada para a família NoSQL otimizada para seu padrão de acesso (Chave-Valor, Documentos, Wide-Column ou Grafos).
+                <!-- Mensagem de Compra Confirmada (limpa, voltada ao cliente) -->
+                <div id="checkout-confirmed-box" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/40 flex flex-col gap-1.5">
+                  <div class="flex items-center gap-2 text-emerald-300 font-bold text-sm">
+                    <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                    <span>Compra confirmada com sucesso!</span>
+                  </div>
+                  <p id="checkout-confirmed-detail" class="text-xs text-emerald-100/80">
+                    Seus ingressos digitais já estão disponíveis na seção Meus Ingressos abaixo.
                   </p>
                 </div>
-              </article>
+
+                <!-- Botões de Ação -->
+                <div class="flex flex-col gap-2.5 pt-1">
+                  <button id="btn-confirm-purchase" type="button" onclick="doCheckout()" class="w-full py-3.5 px-4 rounded-xl bg-brand-blue hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-brand-blue/25 flex items-center justify-center gap-2 transition-all">
+                    <span class="material-symbols-outlined text-[19px]">lock</span>
+                    <span id="confirm-btn-label">Finalizar Compra · R$ 440,00</span>
+                  </button>
+                  <button id="btn-reserve-only" type="button" onclick="createReservation()" class="w-full py-2.5 px-4 rounded-xl bg-dark-surface-container hover:bg-dark-surface-container-high border border-dark-outline-variant text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                    <span class="material-symbols-outlined text-[16px] text-amber-400">bookmark_added</span>
+                    <span>Reservar no carrinho por 10 minutos</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 text-[11px] text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px] text-emerald-400">verified_user</span>
+                  <span>Compra 100% protegida · Ingresso oficial com QR Code dinâmico</span>
+                </div>
+              </div>
             </div>
+          </div>
+        </section>
+
+        <!-- 3. CARTEIRA DIGITAL: MEUS INGRESSOS & TRANSFERÊNCIA -->
+        <section id="wallet-section" class="scroll-mt-20">
+          <div class="p-6 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 class="font-display font-bold text-xl text-white flex items-center gap-2">
+                  <span class="material-symbols-outlined text-accent-teal">wallet</span>
+                  Meus Ingressos
+                </h2>
+                <p class="text-sm text-dark-on-surface-variant">Acesse seus QR Codes de entrada ou transfira um ingresso para outra pessoa</p>
+              </div>
+
+              <div class="inline-flex p-1 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant text-xs font-semibold">
+                <button id="wallet-filter-mine" type="button" onclick="setWalletScope('mine')" class="px-3 py-1.5 rounded-lg bg-dark-surface-container-high text-white">Apenas meus (<span id="wallet-mine-count">0</span>)</button>
+                <button id="wallet-filter-event" type="button" onclick="setWalletScope('event')" class="px-3 py-1.5 rounded-lg text-dark-on-surface-variant hover:text-white">Todos do evento (<span id="wallet-event-count">0</span>)</button>
+              </div>
+            </div>
+
+            <div id="tickets-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Cards de ingressos renderizados dinamicamente -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Footer simples de portal de eventos -->
+      <footer class="mt-auto border-t border-dark-outline-variant bg-dark-surface py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-dark-on-surface-variant">
+          <span>© 2026 Tickets Pulse Entretenimento · Todos os direitos reservados</span>
+          <button type="button" onclick="switchMainTab('prof')" class="text-accent-cyan hover:underline font-medium inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">terminal</span>
+            Abrir Painel Técnico (Avaliação do Professor)
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- ABA 2: AVALIAÇÃO DO PROFESSOR (PAINEL COMPLETO DOS 4 BANCOS NOSQL)  -->
+    <!-- =================================================================== -->
+    <main id="panel-prof" role="tabpanel" aria-labelledby="tab-prof" hidden class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-col gap-6">
+
+      <!-- Cabeçalho Técnico + Status dos 4 Bancos -->
+      <div class="p-5 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono text-accent-cyan uppercase tracking-wider mb-1">
+            <span class="w-2 h-2 rounded-full bg-accent-teal"></span>
+            Modo de Avaliação Docente · Arquitetura Poliglota (Marco 2)
+          </div>
+          <h1 class="font-display font-bold text-2xl text-white">Monitor dos 4 Bancos NoSQL &amp; Simulador de Carga</h1>
+          <p class="text-sm text-dark-on-surface-variant mt-0.5">Todas as operações feitas na aba <strong>Eventos</strong> aparecem aqui em tempo real com seus comandos Redis, MongoDB, Cassandra CQL e Neo4j Cypher.</p>
+        </div>
+        <div id="prof-db-badges" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Barra de Controles de Demonstração (Simular Pico, Fingerprint Antifraude, Expirar TTL) -->
+      <section class="p-5 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-display font-bold text-base text-white flex items-center gap-2">
+            <span class="material-symbols-outlined text-accent-orange text-[20px]">science</span>
+            Controles de Simulação &amp; Teste de Estresse (Apresentação)
+          </h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="profEventSelect" aria-label="Evento monitorado" class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant py-1.5 pl-3 pr-8 font-mono text-xs text-white"></select>
+            <button type="button" onclick="burstQueue()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-accent-orange/20 hover:bg-accent-orange/30 border border-accent-orange/50 text-orange-300 font-semibold text-xs transition-colors">
+              <span class="material-symbols-outlined text-[16px]">bolt</span>
+              Simular Pico (+15 na Fila ZSET)
+            </button>
+            <button type="button" onclick="enterQueue()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-dark-surface-container-high hover:bg-dark-surface-container-highest border border-dark-outline-variant text-accent-cyan font-semibold text-xs transition-colors">
+              <span class="material-symbols-outlined text-[16px]">playlist_add</span>
+              Enfileirar Usuário Ativo (ZADD)
+            </button>
           </div>
         </div>
 
+        <!-- Fingerprint customizável para testar o motor antifraude Neo4j -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-dark-outline-variant items-end">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-mono text-dark-on-surface-variant">Device ID da sessão ativa (Nó Neo4j)</span>
+            <input id="deviceInput" type="text" value="dev-macbook-victor" class="px-3 py-2 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-xs text-white focus:border-accent-purple">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-mono text-dark-on-surface-variant">Cartão Hash da sessão ativa (Nó Neo4j)</span>
+            <input id="cardInput" type="text" value="card-hash-5555" class="px-3 py-2 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-xs text-white focus:border-accent-purple">
+          </label>
+          <div class="flex flex-col gap-1">
+            <span id="prof-user-risk-hint" class="text-[11px] font-mono text-dark-on-surface-variant truncate">Perfil ativo verificado</span>
+            <button type="button" onclick="injectFraudFingerprint()" class="px-3 py-2 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[16px]">warning</span>
+              Preencher Device/Cartão de Bot (Testar Fraude)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPIs de Telemetria das 4 Famílias -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="p-4 rounded-xl bg-dark-surface border border-accent-orange/40 flex flex-col justify-between gap-1">
+          <div class="flex items-center justify-between text-xs font-mono text-accent-orange uppercase">
+            <span>1. Redis (Chave-Valor)</span>
+            <span class="material-symbols-outlined text-[18px]">memory</span>
+          </div>
+          <span id="kpi-redis-stats" class="font-mono text-xl font-bold text-white mt-1">0 na fila · 0 reservas</span>
+          <span class="font-mono text-[11px] text-dark-on-surface-variant">AP · BASE · ZSET / HASH+TTL / DECRBY</span>
+        </article>
+
+        <article class="p-4 rounded-xl bg-dark-surface border border-accent-cyan/40 flex flex-col justify-between gap-1">
+          <div class="flex items-center justify-between text-xs font-mono text-accent-cyan uppercase">
+            <span>2. MongoDB (Documentos)</span>
+            <span class="material-symbols-outlined text-[18px]">description</span>
+          </div>
+          <span id="kpi-mongo-stats" class="font-mono text-xl font-bold text-white mt-1">0 users · 0 ingressos</span>
+          <span class="font-mono text-[11px] text-dark-on-surface-variant">JSON/BSON · eventos, usuarios, ingressos</span>
+        </article>
+
+        <article class="p-4 rounded-xl bg-dark-surface border border-accent-teal/40 flex flex-col justify-between gap-1">
+          <div class="flex items-center justify-between text-xs font-mono text-accent-teal uppercase">
+            <span>3. Cassandra (Wide-Column)</span>
+            <span class="material-symbols-outlined text-[18px]">storage</span>
+          </div>
+          <span id="kpi-purchases-count" class="font-mono text-xl font-bold text-white mt-1">0 compras</span>
+          <span class="font-mono text-[11px] text-dark-on-surface-variant">Query-First · Partition Key (evento_id)</span>
+        </article>
+
+        <article class="p-4 rounded-xl bg-dark-surface border border-accent-purple/40 flex flex-col justify-between gap-1">
+          <div class="flex items-center justify-between text-xs font-mono text-accent-purple uppercase">
+            <span>4. Neo4j (Grafos)</span>
+            <span class="material-symbols-outlined text-[18px]">hub</span>
+          </div>
+          <span id="kpi-fraud-count" class="font-mono text-xl font-bold text-accent-orange mt-1">0 alertas</span>
+          <span class="font-mono text-[11px] text-dark-on-surface-variant">Cypher · Detecção de cambismo &amp; repasses</span>
+        </article>
+      </div>
+
+      <!-- Grade de Inspeção em Tempo Real dos 4 Bancos -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- REDIS: Fila Virtual + Reservas com TTL + Estoque -->
+        <article class="p-5 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col gap-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-accent-orange">Redis · Fila Virtual (ZSET) &amp; Reservas (HASH + TTL)</h3>
+              <p class="text-xs text-dark-on-surface-variant">Chaves em memória para absorver picos sem lock de banco relacional</p>
+            </div>
+            <span id="prof-throughput-pill" class="px-2.5 py-1 rounded-full bg-dark-surface-container font-mono text-xs text-accent-cyan">15,420 req/s</span>
+          </header>
+
+          <div>
+            <div class="text-xs font-mono text-dark-on-surface-variant mb-1.5">Reservas Ativas (HGETALL reserva:* · Clique em Expirar para testar estorno INCRBY)</div>
+            <div id="prof-reservations-list" class="p-2.5 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-xs flex flex-col gap-1.5 max-h-36 overflow-y-auto"></div>
+          </div>
+
+          <div>
+            <div class="text-xs font-mono text-dark-on-surface-variant mb-1.5">Fila Virtual Ordenada (ZRANGE fila:evento 0 -1 WITHSCORES)</div>
+            <div id="prof-queue-list" class="p-2.5 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-xs divide-y divide-dark-outline-variant max-h-44 overflow-y-auto"></div>
+          </div>
+        </article>
+
+        <!-- NEO4J: Alertas Antifraude & Arestas do Grafo -->
+        <article class="p-5 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col gap-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-accent-purple">Neo4j · Antifraude &amp; Grafo de Relacionamentos</h3>
+              <p class="text-xs text-dark-on-surface-variant">Cruza (Usuario)-[:USOU_DISPOSITIVO|PAGOU_COM]-&gt;(Recurso) e repasses em cadeia</p>
+            </div>
+            <span id="graph-nodes-edges-count" class="px-2.5 py-1 rounded-full bg-dark-surface-container font-mono text-xs text-purple-300">0 nós · 0 arestas</span>
+          </header>
+
+          <div id="fraud-alerts-list" class="flex flex-col gap-2 max-h-40 overflow-y-auto"></div>
+
+          <div>
+            <div class="text-xs font-mono text-dark-on-surface-variant mb-1.5">Arestas Recentes no Grafo</div>
+            <div id="graph-edges-list" class="p-2.5 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-xs flex flex-col gap-1 max-h-44 overflow-y-auto text-slate-300"></div>
+          </div>
+        </article>
+
+        <!-- CASSANDRA: Partição compras_por_evento -->
+        <article class="p-5 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col gap-3">
+          <header class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-accent-teal">Cassandra · Partição compras_por_evento</h3>
+              <p class="text-xs text-dark-on-surface-variant">PRIMARY KEY ((evento_id), comprado_em, compra_id) · CLUSTERING ORDER BY DESC</p>
+            </div>
+            <span class="font-mono text-xs text-accent-teal">QUORUM</span>
+          </header>
+          <div id="cassandra-purchases-list" class="p-2.5 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-xs divide-y divide-dark-outline-variant max-h-56 overflow-y-auto"></div>
+        </article>
+
+        <!-- CASSANDRA: Trilha de Auditoria auditoria_eventos -->
+        <article class="p-5 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col gap-3">
+          <header class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-accent-teal">Cassandra · Trilha de Auditoria (auditoria_eventos)</h3>
+              <p class="text-xs text-dark-on-surface-variant">Log imutável de reservas, expirações TTL, checkouts e transferências</p>
+            </div>
+            <span class="font-mono text-xs text-dark-on-surface-variant">Append-Only</span>
+          </header>
+          <div id="cassandra-audit-list" class="p-2.5 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-xs divide-y divide-dark-outline-variant max-h-56 overflow-y-auto"></div>
+        </article>
+
+      </div>
+
+      <!-- INSPECTOR DE COMANDOS NOSQL + TRACE INSPECTOR (Stitch Screen 3) -->
+      <section class="p-5 rounded-2xl bg-dark-surface border border-dark-outline-variant flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display font-bold text-lg text-white">Backend Interaction Logs &amp; Trace Inspector</h2>
+            <p class="text-xs text-dark-on-surface-variant">Clique em qualquer comando na tabela para inspecionar nó alvo, garantias CAP/BASE e justificativa</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative min-w-[230px]">
+              <span class="material-symbols-outlined text-[18px] text-dark-outline absolute left-3 top-1/2 -translate-y-1/2">search</span>
+              <input id="log-search" type="text" placeholder="Filtrar comando, chave ou usuário..." class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-xs text-white focus:border-accent-cyan">
+            </div>
+            <div role="tablist" class="inline-flex items-center gap-1 p-1 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant">
+              <button type="button" data-engine="ALL" class="engine-tab px-2.5 py-1 rounded bg-dark-surface-container-high text-accent-cyan font-semibold text-xs">All</button>
+              <button type="button" data-engine="REDIS" class="engine-tab px-2.5 py-1 rounded text-dark-on-surface-variant font-semibold text-xs">Redis</button>
+              <button type="button" data-engine="MONGO" class="engine-tab px-2.5 py-1 rounded text-dark-on-surface-variant font-semibold text-xs">MongoDB</button>
+              <button type="button" data-engine="CASSANDRA" class="engine-tab px-2.5 py-1 rounded text-dark-on-surface-variant font-semibold text-xs">Cassandra</button>
+              <button type="button" data-engine="NEO4J" class="engine-tab px-2.5 py-1 rounded text-dark-on-surface-variant font-semibold text-xs">Neo4j</button>
+            </div>
+            <span id="log-count-label" class="font-mono text-xs text-dark-on-surface-variant">0 eventos</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-8 rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest overflow-x-auto max-h-[420px] overflow-y-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 bg-dark-surface-container border-b border-dark-outline-variant">
+                <tr>
+                  <th class="px-4 py-2.5 text-[11px] font-mono uppercase text-dark-on-surface-variant">Timestamp</th>
+                  <th class="px-4 py-2.5 text-[11px] font-mono uppercase text-dark-on-surface-variant">Engine</th>
+                  <th class="px-4 py-2.5 text-[11px] font-mono uppercase text-dark-on-surface-variant">Command / Query</th>
+                  <th class="px-4 py-2.5 text-right text-[11px] font-mono uppercase text-dark-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody id="stream-tbody" class="divide-y divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-4 p-5 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-4">
+            <header class="flex items-center justify-between pb-3 border-b border-dark-outline-variant">
+              <div>
+                <h3 class="font-display font-bold text-base text-white">Trace Inspector</h3>
+                <span id="trace-id-label" class="font-mono text-xs text-accent-cyan">Selecione um comando</span>
+              </div>
+              <span id="trace-engine-badge" class="px-2.5 py-1 rounded bg-dark-surface-container-high font-mono text-xs text-accent-orange">NOSQL</span>
+            </header>
+
+            <div class="flex flex-col gap-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-dark-on-surface-variant">Target Node</span>
+                <span id="trace-node" class="font-mono text-white">cluster-node-01</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-dark-on-surface-variant">CAP / Consistency</span>
+                <span id="trace-cap" class="font-mono text-accent-teal">AP · BASE</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="text-xs text-dark-on-surface-variant">Executed Command / CQL / Cypher</span>
+              <pre class="p-3 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-xs text-slate-200 whitespace-pre-wrap break-all leading-relaxed"><code id="trace-payload">Clique em uma linha da tabela ao lado para ver o comando completo.</code></pre>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-dark-surface border border-dark-outline-variant flex flex-col gap-1">
+              <span class="text-xs font-semibold text-dark-on-surface-variant">Justificativa Arquitetural</span>
+              <p id="trace-note" class="text-xs text-slate-300 leading-relaxed">
+                Cada operação é direcionada para a família NoSQL mais adequada ao padrão de leitura/escrita.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
     </main>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-accent-cyan text-dark-on-surface font-body text-body-md shadow-lg"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl font-medium text-sm shadow-2xl border"></div>
 
   <script>
     let eventsCache = [];
     let usersCache = [];
     let logsCache = [];
+    let selectedEventId = '';
+    let selectedSectorCode = '';
+    let activeCategoryFilter = 'ALL';
+    let walletScope = 'mine';
     let activeEngineFilter = 'ALL';
     let logSearchTerm = '';
     let selectedLogIndex = 0;
-    let selectedSectorCode = '';
     let quantity = 2;
     let activeReservation = null;
     let liveTtlSeconds = null;
@@ -680,72 +716,62 @@
     const USER_PROFILES = {};
     let TRANSFER_TARGETS = [];
 
-    async function loadUsers() {
-      usersCache = await api('/api/users');
-      const sel = document.getElementById('userSelect');
-      const current = sel.value || 'usr-victor';
+    // Identidade visual rica para cada evento (estilo capa Ingresse / Ticketmaster)
+    const EVENT_THEMES = {
+      'evt-rock-bsb-2026': {
+        gradient: 'from-rose-600 via-fuchsia-700 to-indigo-900',
+        icon: 'music_note',
+        tagline: '3 palcos · 18 horas de música ao vivo',
+      },
+      'evt-neon-sp-2026': {
+        gradient: 'from-cyan-500 via-blue-700 to-violet-900',
+        icon: 'stadium',
+        tagline: 'Turnê mundial · Produção 360° inédita',
+      },
+      'evt-tech-summit-2026': {
+        gradient: 'from-emerald-600 via-teal-700 to-slate-900',
+        icon: 'hub',
+        tagline: 'Keynotes, workshops práticos e certificado 16h',
+      },
+      'evt-final-copa-2026': {
+        gradient: 'from-amber-500 via-orange-600 to-red-900',
+        icon: 'sports_soccer',
+        tagline: 'Grande decisão em jogo único no Maracanã',
+      },
+    };
 
-      usersCache.forEach(u => {
-        USER_PROFILES[u._id] = {
-          name: u.nome,
-          email: u.email,
-          cpf: u.cpf_mask,
-          cidade: u.cidade || 'Brasília/DF',
-          tier: u.tier || 'Verificado',
-          device: u.device_padrao || `dev-${u._id}`,
-          card: u.card_hash || 'card-hash-5555',
-          hint: u.perfil_risco || `${u.tier || 'Cliente'} · ${u.cidade || 'Brasil'} · CPF ${u.cpf_mask || ''}`,
-        };
-      });
+    const SECTOR_DESCRIPTIONS = {
+      'pista': 'Acesso geral à pista com bares e praça de alimentação',
+      'pista-premium': 'Área exclusiva em frente ao palco principal',
+      'cadeira-inferior': 'Assentos numerados com excelente visão lateral',
+      'camarote': 'Open bar premium, entrada exclusiva e lounge coberto',
+      'camarote-vip': 'Lounge elevado, buffet all-inclusive e acesso VIP',
+      'arquibancada': 'Visão panorâmica de todo o estádio',
+      'plateia': 'Acesso a todas as trilhas e palestras principais',
+      'vip': 'Primeiras fileiras + acesso a workshops hands-on',
+      'executive': 'VIP completo + jantar exclusivo com palestrantes',
+      'norte': 'Setor tradicional de torcida atrás do gol norte',
+      'sul': 'Setor tradicional de torcida atrás do gol sul',
+      'cativa': 'Cadeira numerada na linha do meio-campo',
+      'hospitality': 'Camarote climatizado com open food e bebidas',
+    };
 
-      TRANSFER_TARGETS = usersCache.map(u => ({
-        id: u._id,
-        label: `${u.nome} (${u._id})`,
-      }));
-
-      const legit = usersCache.filter(u => !u._id.includes('cambista') && !u._id.includes('laranja'));
-      const suspects = usersCache.filter(u => u._id.includes('cambista') || u._id.includes('laranja'));
-
-      sel.innerHTML = `
-        <optgroup label="Compradores Verificados (${legit.length})" class="bg-dark-surface text-dark-on-surface">
-          ${legit.map(u => `<option value="${u._id}" class="bg-dark-surface text-dark-on-surface">${u.nome} (${u._id} · ${u.tier || 'Fã'})</option>`).join('')}
-        </optgroup>
-        <optgroup label="Contas Monitoradas / Antifraude (${suspects.length})" class="bg-dark-surface text-accent-orange">
-          ${suspects.map(u => `<option value="${u._id}" class="bg-dark-surface text-accent-orange">⚠ ${u.nome} (${u._id})</option>`).join('')}
-        </optgroup>
-      `;
-
-      if (usersCache.some(u => u._id === current)) {
-        sel.value = current;
-      } else if (usersCache.length) {
-        sel.value = usersCache[0]._id;
-      }
-      applyUserProfile();
+    function brl(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    async function createNewUserPrompt() {
-      const nome = window.prompt('Nome completo do novo usuário (salvo no MongoDB):');
-      if (!nome || !nome.trim()) return;
-      const cidade = window.prompt('Cidade/UF (opcional):', 'Brasília/DF') || 'Brasília/DF';
-      try {
-        const created = await api('/api/users', 'POST', { nome: nome.trim(), cidade });
-        await loadUsers();
-        document.getElementById('userSelect').value = created._id;
-        applyUserProfile();
-        showToast(`Usuário ${created.nome} (${created._id}) criado no MongoDB!`);
-        refreshAll();
-      } catch (e) {
-        showToast(e.message, true);
-      }
+    function formatMMSS(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
 
     function showToast(msg, isError = false) {
       const el = document.getElementById('toast');
       el.textContent = msg;
-      el.className = 'fixed bottom-5 right-5 z-50 px-gutter-md py-gutter-sm rounded font-body text-body-md shadow-lg ' +
+      el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl font-medium text-sm shadow-2xl border ' +
         (isError
-          ? 'bg-dark-error-container border border-dark-error text-dark-on-error-container'
-          : 'bg-dark-surface-container-high border border-accent-teal text-dark-on-surface');
+          ? 'bg-red-950/95 border-red-500/60 text-red-100'
+          : 'bg-slate-900/95 border-accent-teal/60 text-white');
       el.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
@@ -762,49 +788,36 @@
       return data;
     }
 
-    function formatMMSS(sec) {
-      const s = Math.max(0, Number(sec) || 0);
-      const mins = String(Math.floor(s / 60)).padStart(2, '0');
-      const secs = String(s % 60).padStart(2, '0');
-      return `${mins}:${secs}`;
-    }
-
-    // Live 1s countdown for Reservation TTL
+    // Cronômetro regressivo de 1 segundo para o TTL da reserva ativa
     setInterval(() => {
       if (liveTtlSeconds !== null && liveTtlSeconds > 0) {
         liveTtlSeconds -= 1;
-        document.getElementById('ttl-countdown').textContent = formatMMSS(liveTtlSeconds);
+        const timerEl = document.getElementById('consumer-ttl-timer');
+        if (timerEl) timerEl.textContent = formatMMSS(liveTtlSeconds);
       }
     }, 1000);
 
-    // Tabs: User Experience vs Professor Evaluation
-    const tabUx = document.getElementById('tab-ux');
-    const tabProf = document.getElementById('tab-prof');
-    const panelUx = document.getElementById('panel-ux');
-    const panelProf = document.getElementById('panel-prof');
-
     function switchMainTab(target) {
       const isUx = target === 'ux';
+      const tabUx = document.getElementById('tab-ux');
+      const tabProf = document.getElementById('tab-prof');
+      const panelUx = document.getElementById('panel-ux');
+      const panelProf = document.getElementById('panel-prof');
+
       tabUx.setAttribute('aria-selected', String(isUx));
       tabProf.setAttribute('aria-selected', String(!isUx));
-      const activeCls = ['bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary'];
-      const inactiveCls = ['text-light-on-surface-variant', 'dark:text-dark-on-surface-variant'];
 
       if (isUx) {
-        tabUx.classList.add(...activeCls);
-        tabUx.classList.remove(...inactiveCls);
-        tabProf.classList.remove(...activeCls);
-        tabProf.classList.add(...inactiveCls);
+        tabUx.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-brand-blue text-white font-semibold text-sm transition-all shadow-sm';
+        tabProf.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-dark-on-surface-variant hover:text-white font-semibold text-sm transition-all';
         panelUx.hidden = false;
         panelUx.classList.remove('hidden');
         panelProf.hidden = true;
         panelProf.classList.add('hidden');
         panelProf.classList.remove('flex');
       } else {
-        tabProf.classList.add(...activeCls);
-        tabProf.classList.remove(...inactiveCls);
-        tabUx.classList.remove(...activeCls);
-        tabUx.classList.add(...inactiveCls);
+        tabProf.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-brand-blue text-white font-semibold text-sm transition-all shadow-sm';
+        tabUx.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-dark-on-surface-variant hover:text-white font-semibold text-sm transition-all';
         panelProf.hidden = false;
         panelProf.classList.remove('hidden');
         panelProf.classList.add('flex');
@@ -812,44 +825,67 @@
         panelUx.classList.add('hidden');
       }
     }
-    tabUx.addEventListener('click', () => switchMainTab('ux'));
-    tabProf.addEventListener('click', () => switchMainTab('prof'));
 
-    // Payment method tabs (Credit Card vs Instant PIX)
-    const payTabCard = document.getElementById('pay-tab-card');
-    const payTabPix = document.getElementById('pay-tab-pix');
-    const payPanelCard = document.getElementById('pay-panel-card');
-    const payPanelPix = document.getElementById('pay-panel-pix');
+    function scrollToBuySection() {
+      document.getElementById('buy-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openMyTickets() {
+      switchMainTab('ux');
+      setTimeout(() => {
+        document.getElementById('wallet-section').scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function setCategoryFilter(cat, btn) {
+      activeCategoryFilter = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = 'cat-btn px-3.5 py-1.5 rounded-full bg-dark-surface/70 border border-dark-outline-variant text-dark-on-surface-variant hover:text-white font-semibold text-xs transition-all';
+      });
+      if (btn) {
+        btn.className = 'cat-btn px-3.5 py-1.5 rounded-full bg-white text-slate-900 font-semibold text-xs transition-all';
+      }
+      renderEventCards();
+    }
+
+    function setWalletScope(scope) {
+      walletScope = scope;
+      const bMine = document.getElementById('wallet-filter-mine');
+      const bEvent = document.getElementById('wallet-filter-event');
+      if (scope === 'mine') {
+        bMine.className = 'px-3 py-1.5 rounded-lg bg-dark-surface-container-high text-white';
+        bEvent.className = 'px-3 py-1.5 rounded-lg text-dark-on-surface-variant hover:text-white';
+      } else {
+        bEvent.className = 'px-3 py-1.5 rounded-lg bg-dark-surface-container-high text-white';
+        bMine.className = 'px-3 py-1.5 rounded-lg text-dark-on-surface-variant hover:text-white';
+      }
+      refreshAll();
+    }
 
     function switchPayTab(mode) {
       const isCard = mode === 'card';
-      payTabCard.setAttribute('aria-selected', String(isCard));
-      payTabPix.setAttribute('aria-selected', String(!isCard));
-      const act = ['bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-primary', 'dark:text-dark-primary'];
+      const tCard = document.getElementById('pay-tab-card');
+      const tPix = document.getElementById('pay-tab-pix');
+      const pCard = document.getElementById('pay-panel-card');
+      const pPix = document.getElementById('pay-panel-pix');
+
       if (isCard) {
-        payTabCard.classList.add(...act);
-        payTabPix.classList.remove(...act);
-        payPanelCard.hidden = false;
-        payPanelCard.classList.remove('hidden');
-        payPanelCard.classList.add('flex');
-        payPanelPix.hidden = true;
-        payPanelPix.classList.add('hidden');
-        payPanelPix.classList.remove('flex');
+        tCard.className = 'py-2 px-3 rounded-lg bg-dark-surface-container-high text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all';
+        tPix.className = 'py-2 px-3 rounded-lg text-dark-on-surface-variant hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all';
+        pCard.classList.remove('hidden');
+        pCard.classList.add('flex');
+        pPix.classList.add('hidden');
+        pPix.classList.remove('flex');
       } else {
-        payTabPix.classList.add(...act);
-        payTabCard.classList.remove(...act);
-        payPanelPix.hidden = false;
-        payPanelPix.classList.remove('hidden');
-        payPanelPix.classList.add('flex');
-        payPanelCard.hidden = true;
-        payPanelCard.classList.add('hidden');
-        payPanelCard.classList.remove('flex');
+        tPix.className = 'py-2 px-3 rounded-lg bg-dark-surface-container-high text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all';
+        tCard.className = 'py-2 px-3 rounded-lg text-dark-on-surface-variant hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all';
+        pPix.classList.remove('hidden');
+        pPix.classList.add('flex');
+        pCard.classList.add('hidden');
+        pCard.classList.remove('flex');
       }
     }
-    payTabCard.addEventListener('click', () => switchPayTab('card'));
-    payTabPix.addEventListener('click', () => switchPayTab('pix'));
 
-    // Quantity Stepper
     document.getElementById('qty-dec').addEventListener('click', () => {
       if (quantity > 1) {
         quantity -= 1;
@@ -863,34 +899,112 @@
       }
     });
 
-    // Event & User change listeners
-    document.getElementById('eventSelect').addEventListener('change', () => {
-      selectedSectorCode = '';
-      refreshAll();
-    });
-
     document.getElementById('userSelect').addEventListener('change', () => {
       applyUserProfile();
       document.getElementById('checkout-confirmed-box').classList.add('hidden');
       refreshAll();
     });
 
-    document.getElementById('cardInput').addEventListener('input', (e) => {
-      document.getElementById('card-hash-preview').textContent = `Hash: ${e.target.value}`;
+    document.getElementById('profEventSelect').addEventListener('change', (e) => {
+      selectEvent(e.target.value, false);
     });
+
+    document.getElementById('cardInput').addEventListener('input', (e) => {
+      const digits = String(e.target.value).replace(/\D/g, '').slice(-4) || '5555';
+      document.getElementById('consumer-card-last4').textContent = digits;
+    });
+
+    function injectFraudFingerprint() {
+      document.getElementById('deviceInput').value = 'dev-bot-farm-99';
+      document.getElementById('cardInput').value = 'card-hash-9999';
+      document.getElementById('consumer-card-last4').textContent = '9999';
+      showToast('Device e Cartão de Bot preenchidos! Finalize uma compra na aba Eventos para disparar o alerta no Neo4j.');
+    }
+
+    async function loadHealth() {
+      const data = await api('/api/health');
+      const el = document.getElementById('prof-db-badges');
+      el.innerHTML = Object.entries(data.databases).map(([name, info]) => {
+        const isLive = info.mode === 'live';
+        return `
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant font-mono text-xs">
+            <span class="w-2 h-2 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+            <strong class="text-white">${name.toUpperCase()}</strong>
+            <span class="text-dark-on-surface-variant">${info.family} · ${isLive ? 'Docker' : 'Memory'}</span>
+          </span>
+        `;
+      }).join('');
+    }
+
+    async function loadUsers() {
+      usersCache = await api('/api/users');
+      const sel = document.getElementById('userSelect');
+      const current = sel.value || 'usr-victor';
+
+      usersCache.forEach(u => {
+        USER_PROFILES[u._id] = {
+          name: u.nome,
+          email: u.email,
+          cidade: u.cidade || 'Brasília/DF',
+          tier: u.tier || 'Verificado',
+          device: u.device_padrao || `dev-${u._id}`,
+          card: u.card_hash || 'card-hash-5555',
+          hint: u.perfil_risco || `${u.tier || 'Cliente'} · ${u.cidade || 'Brasil'}`,
+        };
+      });
+
+      TRANSFER_TARGETS = usersCache.map(u => ({
+        id: u._id,
+        label: u.nome,
+      }));
+
+      const legit = usersCache.filter(u => !u._id.includes('cambista') && !u._id.includes('laranja'));
+      const suspects = usersCache.filter(u => u._id.includes('cambista') || u._id.includes('laranja'));
+
+      sel.innerHTML = `
+        <optgroup label="Contas de Clientes (${legit.length})" class="bg-dark-surface text-white">
+          ${legit.map(u => `<option value="${u._id}" class="bg-dark-surface text-white">${u.nome}</option>`).join('')}
+        </optgroup>
+        <optgroup label="Simular Contas Suspeitas (${suspects.length})" class="bg-dark-surface text-amber-300">
+          ${suspects.map(u => `<option value="${u._id}" class="bg-dark-surface text-amber-300">⚠ ${u.nome}</option>`).join('')}
+        </optgroup>
+      `;
+
+      sel.value = usersCache.some(u => u._id === current) ? current : (usersCache[0]?._id || 'usr-victor');
+      applyUserProfile();
+    }
 
     function applyUserProfile() {
       const uid = document.getElementById('userSelect').value;
-      const profile = USER_PROFILES[uid] || USER_PROFILES['usr-victor'];
-      document.getElementById('deviceInput').value = profile.device;
-      document.getElementById('cardInput').value = profile.card;
-      document.getElementById('card-hash-preview').textContent = `Hash: ${profile.card}`;
-      document.getElementById('user-persona-hint').textContent = profile.hint;
+      const p = USER_PROFILES[uid] || { name: uid, device: 'dev-web-default', card: 'card-hash-5555', hint: 'Sessão ativa' };
+
+      const initials = p.name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+      document.getElementById('user-avatar-initials').textContent = initials || 'US';
+      document.getElementById('checkout-buyer-name').textContent = `Comprador: ${p.name}`;
+      document.getElementById('deviceInput').value = p.device;
+      document.getElementById('cardInput').value = p.card;
+      document.getElementById('consumer-card-last4').textContent = String(p.card).replace(/\D/g, '').slice(-4) || '5555';
+      document.getElementById('prof-user-risk-hint').textContent = `${p.name} (${uid}) · ${p.hint}`;
+    }
+
+    async function createNewUserPrompt() {
+      const nome = window.prompt('Qual o seu nome completo para criar a conta?');
+      if (!nome || !nome.trim()) return;
+      const cidade = window.prompt('Sua cidade/UF:', 'Brasília/DF') || 'Brasília/DF';
+      try {
+        const created = await api('/api/users', 'POST', { nome: nome.trim(), cidade });
+        await loadUsers();
+        document.getElementById('userSelect').value = created._id;
+        applyUserProfile();
+        showToast(`Bem-vindo(a), ${created.nome}! Sua conta foi criada.`);
+        refreshAll();
+      } catch (e) {
+        showToast(e.message, true);
+      }
     }
 
     function getSelectedEvent() {
-      const evtId = document.getElementById('eventSelect').value;
-      return eventsCache.find(e => e._id === evtId) || eventsCache[0] || null;
+      return eventsCache.find(e => e._id === selectedEventId) || eventsCache[0] || null;
     }
 
     function getSelectedSector() {
@@ -899,71 +1013,123 @@
       return evt.setores.find(s => s.codigo === selectedSectorCode) || evt.setores[0];
     }
 
-    function updateCheckoutSummary() {
-      const sec = getSelectedSector();
-      const uid = document.getElementById('userSelect').value;
-      document.getElementById('qty-value').textContent = String(quantity);
-
-      if (!sec) return;
-      const qtyToUse = activeReservation ? activeReservation.qtd : quantity;
-      const secObj = activeReservation
-        ? (getSelectedEvent()?.setores.find(s => s.codigo === activeReservation.setor) || sec)
-        : sec;
-
-      const subtotal = secObj.preco * qtyToUse;
-      document.getElementById('summary-item-label').textContent = `${qtyToUse} × ${secObj.nome}`;
-      document.getElementById('summary-subtotal').textContent = `R$ ${subtotal.toFixed(2)}`;
-      document.getElementById('summary-total').textContent = `R$ ${subtotal.toFixed(2)}`;
-      document.getElementById('confirm-btn-label').textContent = activeReservation
-        ? `Confirm & Pay R$ ${subtotal.toFixed(2)}`
-        : `Reserve & Pay R$ ${subtotal.toFixed(2)}`;
-      document.getElementById('checkout-redis-key').textContent = activeReservation
-        ? `Key: reserva:${uid} · Status: reservado (${activeReservation.qtd}x ${activeReservation.setor})`
-        : `Key: reserva:${uid} · Status: pronto para reservar`;
+    function selectEvent(evtId, shouldScroll = true) {
+      selectedEventId = evtId;
+      selectedSectorCode = '';
+      document.getElementById('checkout-confirmed-box').classList.add('hidden');
+      refreshAll();
+      if (shouldScroll) scrollToBuySection();
     }
 
-    async function loadEvents() {
-      eventsCache = await api('/api/events');
-      const sel = document.getElementById('eventSelect');
-      const current = sel.value;
-      sel.innerHTML = eventsCache.map(e => `<option value="${e._id}" class="bg-dark-surface text-dark-on-surface">${e.nome}</option>`).join('');
-      if (current && eventsCache.some(e => e._id === current)) sel.value = current;
+    function selectSectorCard(codigo) {
+      selectedSectorCode = codigo;
+      renderSelectedEventDetails();
+    }
 
+    function renderEventCards() {
+      const q = (document.getElementById('eventSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = eventsCache.filter(e => {
+        const matchCat = activeCategoryFilter === 'ALL' || (e.categoria || '').toLowerCase().includes(activeCategoryFilter.toLowerCase());
+        const matchQ = !q || e.nome.toLowerCase().includes(q) || (e.local || '').toLowerCase().includes(q) || (e.categoria || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('catalog-count-label').textContent = `${filtered.length} evento(s) encontrado(s)`;
+      const grid = document.getElementById('events-cards-grid');
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-dark-on-surface-variant">Nenhum evento encontrado para essa busca.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(e => {
+        const theme = EVENT_THEMES[e._id] || { gradient: 'from-blue-600 to-slate-900', icon: 'confirmation_number', tagline: e.categoria };
+        const minPrice = Math.min(...e.setores.map(s => s.preco));
+        const isSel = e._id === selectedEventId;
+        const dt = e.data ? new Date(e.data) : null;
+        const dayStr = dt ? dt.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).toUpperCase() : '';
+        const lote = e.metadados?.lote_atual || 'Ingressos disponíveis';
+
+        return `
+          <article onclick="selectEvent('${e._id}', true)" class="group cursor-pointer rounded-2xl overflow-hidden bg-dark-surface border ${isSel ? 'border-accent-cyan ring-1 ring-accent-cyan' : 'border-dark-outline-variant hover:border-slate-500'} transition-all flex flex-col">
+            <div class="h-32 bg-gradient-to-br ${theme.gradient} p-4 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-2.5 py-0.5 rounded-full bg-black/35 backdrop-blur text-[11px] font-bold text-white">${dayStr}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/15 backdrop-blur text-[10px] font-semibold text-white">${lote}</span>
+              </div>
+              <div class="z-10 flex items-end justify-between">
+                <span class="text-[11px] font-medium text-white/90">${e.categoria}</span>
+                <span class="material-symbols-outlined text-white/25 text-[42px] -mb-2 -mr-1 group-hover:scale-110 transition-transform">${theme.icon}</span>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-display font-bold text-base text-white group-hover:text-accent-cyan transition-colors leading-snug">${e.nome}</h3>
+                <p class="text-xs text-dark-on-surface-variant mt-1 line-clamp-1">${e.local}</p>
+              </div>
+              <div class="pt-3 border-t border-dark-outline-variant flex items-center justify-between">
+                <div>
+                  <span class="block text-[10px] uppercase text-dark-on-surface-variant font-semibold">A partir de</span>
+                  <span class="font-display font-bold text-sm text-white">${brl(minPrice)}</span>
+                </div>
+                <span class="px-3 py-1 rounded-lg ${isSel ? 'bg-brand-blue text-white' : 'bg-dark-surface-container text-accent-cyan group-hover:bg-brand-blue group-hover:text-white'} text-xs font-bold transition-colors">
+                  ${isSel ? 'Selecionado' : 'Comprar'}
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSelectedEventDetails() {
       const evt = getSelectedEvent();
       if (!evt) return;
-
-      document.getElementById('event-title-heading').textContent = evt.nome;
-      const dateFormatted = evt.data ? new Date(evt.data).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
-      const lote = evt.metadados?.lote_atual ? ` · ${evt.metadados.lote_atual}` : '';
-      document.getElementById('event-meta-line').textContent = `${dateFormatted} · ${evt.local}${lote}`;
 
       if (!selectedSectorCode || !evt.setores.some(s => s.codigo === selectedSectorCode)) {
         selectedSectorCode = evt.setores[0]?.codigo || '';
       }
 
-      const totalRemaining = evt.setores.reduce((acc, s) => acc + (Number(s.disponivel) || 0), 0);
-      const totalCap = evt.setores.reduce((acc, s) => acc + (Number(s.capacidade) || 0), 0);
-      document.getElementById('total-remaining-label').textContent = `${totalRemaining.toLocaleString('pt-BR')} / ${totalCap.toLocaleString('pt-BR')} seats open`;
+      const dt = evt.data ? new Date(evt.data) : null;
+      const dateFull = dt ? dt.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) + ' · ' + dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+      const minPrice = Math.min(...evt.setores.map(s => s.preco));
+
+      document.getElementById('hero-category-badge').textContent = evt.categoria || 'Evento';
+      document.getElementById('hero-lote-badge').textContent = evt.metadados?.lote_atual || 'Vendas Abertas';
+      document.getElementById('hero-age-badge').textContent = evt.metadados?.classificacao_etaria ? `Classificação: ${evt.metadados.classificacao_etaria}` : 'Evento Oficial';
+      document.getElementById('hero-event-title').textContent = evt.nome;
+      document.getElementById('hero-event-date').textContent = dateFull;
+      document.getElementById('hero-event-venue').textContent = evt.local;
+      document.getElementById('hero-min-price').textContent = brl(minPrice);
+      document.getElementById('buy-event-subtitle').textContent = `${evt.nome} · ${evt.local}`;
+
+      const rules = evt.metadados?.regras_acesso || evt.metadados?.trilhas || ['QR Code no celular', 'Entrada garantida'];
+      document.getElementById('hero-rules-list').innerHTML = rules.map(r => `<span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">✓ ${r}</span>`).join('');
+
+      const totalOpen = evt.setores.reduce((acc, s) => acc + (Number(s.disponivel) || 0), 0);
+      document.getElementById('buy-total-open').textContent = `${totalOpen.toLocaleString('pt-BR')} ingressos disponíveis`;
 
       const grid = document.getElementById('sector-grid');
       grid.innerHTML = evt.setores.map(s => {
         const isSel = s.codigo === selectedSectorCode;
-        const borderCls = isSel
-          ? 'border-2 border-light-primary dark:border-dark-primary'
-          : 'border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary';
-        const stockColor = s.disponivel < 600 ? 'text-accent-orange' : 'text-accent-teal';
+        const lowStock = s.disponivel < 500;
+        const desc = SECTOR_DESCRIPTIONS[s.codigo] || 'Acesso oficial ao setor selecionado';
         return `
-          <div role="button" tabindex="0" onclick="selectSectorCard('${s.codigo}')" class="sector-card p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low ${borderCls} transition-colors cursor-pointer flex flex-col justify-between gap-gutter-sm">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <div class="flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${s.nome}</h3>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">estoque:${evt._id}:${s.codigo}</span>
+          <div role="button" tabindex="0" onclick="selectSectorCard('${s.codigo}')" class="p-4 rounded-xl cursor-pointer transition-all flex flex-col justify-between gap-3 ${isSel ? 'bg-brand-blue/15 border-2 border-accent-cyan shadow-md shadow-brand-blue/10' : 'bg-dark-surface-container-low border border-dark-outline-variant hover:border-slate-500'}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base text-white">${s.nome}</h3>
+                <p class="text-xs text-dark-on-surface-variant mt-0.5">${desc}</p>
               </div>
-              <span class="font-mono text-title-md ${isSel ? 'text-light-primary dark:text-dark-primary' : 'text-light-on-surface dark:text-dark-on-surface'} tabular-nums">R$ ${s.preco.toFixed(0)}</span>
-            </header>
-            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span class="font-mono text-mono-sm tabular-nums ${stockColor}">${s.disponivel.toLocaleString('pt-BR')} seats left</span>
-              <span class="font-body text-label-sm ${isSel ? 'text-light-primary dark:text-dark-primary' : 'text-light-outline dark:text-dark-outline'}">${isSel ? '✓ Selected' : 'Select'}</span>
+              <span class="font-display font-extrabold text-base ${isSel ? 'text-accent-cyan' : 'text-white'} whitespace-nowrap">${brl(s.preco)}</span>
+            </div>
+            <div class="flex items-center justify-between pt-2.5 border-t border-dark-outline-variant text-xs">
+              <span class="font-semibold ${lowStock ? 'text-amber-400' : 'text-emerald-400'}">
+                ${lowStock ? `🔥 Últimas ${s.disponivel} unid.` : `${s.disponivel.toLocaleString('pt-BR')} disponíveis`}
+              </span>
+              <span class="font-bold ${isSel ? 'text-accent-cyan' : 'text-dark-on-surface-variant'}">
+                ${isSel ? '✓ Selecionado' : 'Selecionar'}
+              </span>
             </div>
           </div>
         `;
@@ -972,165 +1138,234 @@
       updateCheckoutSummary();
     }
 
-    function selectSectorCard(codigo) {
-      selectedSectorCode = codigo;
-      loadEvents();
+    function updateCheckoutSummary() {
+      const evt = getSelectedEvent();
+      const sec = getSelectedSector();
+      document.getElementById('qty-value').textContent = String(quantity);
+      if (!evt || !sec) return;
+
+      const qtyToUse = activeReservation && activeReservation.eventoId === evt._id ? activeReservation.qtd : quantity;
+      const secObj = activeReservation && activeReservation.eventoId === evt._id
+        ? (evt.setores.find(s => s.codigo === activeReservation.setor) || sec)
+        : sec;
+
+      const total = secObj.preco * qtyToUse;
+      document.getElementById('summary-item-label').textContent = `${qtyToUse} × ${secObj.nome}`;
+      document.getElementById('summary-subtotal').textContent = brl(total);
+      document.getElementById('summary-total').textContent = brl(total);
+      document.getElementById('confirm-btn-label').textContent = `Finalizar Compra · ${brl(total)}`;
     }
 
     function isUserMember(member, userId) {
       return member === userId || member === `usuario:${userId}`;
     }
 
-    function formatMember(member) {
-      const clean = String(member).replace(/^usuario:/, '');
-      return USER_PROFILES[clean] ? `${USER_PROFILES[clean].name} (${clean})` : clean;
+    function displayUserName(memberOrId) {
+      const clean = String(memberOrId).replace(/^usuario:/, '');
+      return USER_PROFILES[clean] ? USER_PROFILES[clean].name : clean;
     }
 
     async function refreshAll() {
-      await loadEvents();
-      const evt = getSelectedEvent();
-      if (!evt) return;
-      const eventoId = evt._id;
-      const activeUser = document.getElementById('userSelect').value;
+      eventsCache = await api('/api/events');
+      if (!selectedEventId || !eventsCache.some(e => e._id === selectedEventId)) {
+        selectedEventId = eventsCache[0]?._id || '';
+      }
 
-      const [queue, reservations, history, graph, tickets, logs] = await Promise.all([
+      // Sincroniza dropdown de evento na aba do professor
+      const profSel = document.getElementById('profEventSelect');
+      profSel.innerHTML = eventsCache.map(e => `<option value="${e._id}" class="bg-dark-surface text-white">${e.nome} (${e._id})</option>`).join('');
+      profSel.value = selectedEventId;
+
+      renderEventCards();
+      renderSelectedEventDetails();
+
+      const eventoId = selectedEventId;
+      const activeUser = document.getElementById('userSelect').value;
+      if (!eventoId) return;
+
+      const [queue, reservations, history, graph, eventTickets, myTickets, logs] = await Promise.all([
         api(`/api/queue/${eventoId}`),
         api('/api/reservations'),
         api(`/api/history/${eventoId}`),
         api(`/api/graph/fraud?eventoId=${eventoId}`),
         api(`/api/tickets?eventoId=${eventoId}`),
+        api(`/api/tickets?usuarioId=${activeUser}`),
         api('/api/logs'),
       ]);
 
-      // 1. Virtual Queue Banner & Ranking List (Fixed prefix matching usuario:usr-victor)
+      // --- ABA 1 (SITE DE EVENTOS): FILA AMIGÁVEL ---
       const myQueueEntry = queue.find(q => isUserMember(q.member, activeUser));
-      const rankEl = document.getElementById('banner-queue-rank');
-      const rankSubEl = document.getElementById('banner-queue-sub');
-      const statusTextEl = document.getElementById('queue-status-text');
-      document.getElementById('queue-count-badge').textContent = `${queue.length} in queue`;
+      const qTitle = document.getElementById('consumer-queue-title');
+      const qSub = document.getElementById('consumer-queue-sub');
+      const qPosPill = document.getElementById('consumer-queue-pos-pill');
+      const heroQueueCta = document.getElementById('hero-queue-cta');
 
       if (myQueueEntry) {
-        const posStr = String(myQueueEntry.position).padStart(2, '0');
-        rankEl.textContent = `#${posStr} / ${queue.length}`;
-        rankSubEl.textContent = `ZRANK = ${myQueueEntry.position - 1} (${activeUser})`;
-        statusTextEl.textContent = `In Queue (#${myQueueEntry.position})`;
+        qTitle.textContent = 'Você está na Sala de Espera';
+        qSub.textContent = `Posição #${myQueueEntry.position} de ${queue.length} na fila deste evento`;
+        qPosPill.textContent = `#${myQueueEntry.position}`;
+        qPosPill.classList.remove('hidden');
+        heroQueueCta.textContent = `Na Fila · Posição #${myQueueEntry.position}`;
       } else {
-        rankEl.textContent = `-- / ${queue.length}`;
-        rankSubEl.textContent = `${activeUser} fora da fila`;
-        statusTextEl.textContent = queue.length > 0 ? 'Queue Active' : 'Queue Ready';
+        qTitle.textContent = queue.length > 0 ? 'Alta procura neste evento' : 'Acesso liberado sem fila';
+        qSub.textContent = queue.length > 0 ? `${queue.length} pessoas na fila virtual agora` : 'Escolha seus ingressos diretamente';
+        qPosPill.classList.add('hidden');
+        heroQueueCta.textContent = 'Entrar na Fila Virtual';
       }
 
-      const queueBox = document.getElementById('queue-list-box');
-      if (!queue.length) {
-        queueBox.innerHTML = `<div class="py-gutter-md text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">Fila vazia. Clique em "Entrar na Fila" ou "Simulate Spike".</div>`;
-      } else {
-        const top15 = queue.slice(0, 15);
-        const meInTop15 = top15.some(q => isUserMember(q.member, activeUser));
-        let qHtml = '';
-        if (myQueueEntry && !meInTop15) {
-          qHtml += `
-            <div class="py-gutter-xs px-gutter-sm bg-dark-primary/15 border border-dark-primary rounded flex items-center justify-between text-accent-cyan mb-1">
-              <span>👉 #${myQueueEntry.position} · ${formatMember(myQueueEntry.member)} (VOCÊ)</span>
-              <span>score: ${myQueueEntry.score}</span>
-            </div>
-          `;
-        }
-        qHtml += top15.map(q => {
-          const isMe = isUserMember(q.member, activeUser);
-          return `
-            <div class="py-gutter-xs px-gutter-xs flex items-center justify-between ${isMe ? 'bg-dark-primary/15 text-accent-cyan font-semibold rounded px-gutter-sm' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}">
-              <span>#${q.position} · ${formatMember(q.member)}${isMe ? ' (VOCÊ)' : ''}</span>
-              <span>${new Date(q.score).toLocaleTimeString('pt-BR')}</span>
-            </div>
-          `;
-        }).join('');
-        queueBox.innerHTML = qHtml;
-      }
-
-      // 2. Active Reservation & TTL
+      // --- ABA 1 (SITE DE EVENTOS): BANNER DE RESERVA ATIVA ---
       const myRes = reservations.find(r => r.key === `reserva:${activeUser}`);
       activeReservation = myRes || null;
-      const expireBtn = document.getElementById('btn-expire-ttl');
+      const resBanner = document.getElementById('consumer-reservation-banner');
+      const reserveOnlyBtn = document.getElementById('btn-reserve-only');
 
       if (myRes) {
         liveTtlSeconds = myRes.ttl;
-        document.getElementById('ttl-countdown').textContent = formatMMSS(myRes.ttl);
-        document.getElementById('banner-ttl-sub').textContent = `EXPIRE reserva:${activeUser} (${myRes.qtd}x ${myRes.setor})`;
-        expireBtn.classList.remove('hidden');
-        expireBtn.classList.add('inline-flex');
+        const resEvt = eventsCache.find(e => e._id === myRes.eventoId);
+        const resSec = resEvt?.setores.find(s => s.codigo === myRes.setor);
+        document.getElementById('consumer-res-text').textContent =
+          `${myRes.qtd}× ${resSec ? resSec.nome : myRes.setor} (${resEvt ? resEvt.nome : myRes.eventoId}) reservados para ${displayUserName(activeUser)}.`;
+        document.getElementById('consumer-ttl-timer').textContent = formatMMSS(myRes.ttl);
+        resBanner.classList.remove('hidden');
+        reserveOnlyBtn.classList.add('hidden');
       } else {
         liveTtlSeconds = null;
-        document.getElementById('ttl-countdown').textContent = '10:00';
-        document.getElementById('banner-ttl-sub').textContent = `Sem reserva ativa (${activeUser})`;
-        expireBtn.classList.add('hidden');
-        expireBtn.classList.remove('inline-flex');
+        resBanner.classList.add('hidden');
+        reserveOnlyBtn.classList.remove('hidden');
       }
       updateCheckoutSummary();
 
-      // 3. Issued Passes & Transfer (MongoDB)
-      document.getElementById('tickets-count-badge').textContent = `${tickets.length} passes`;
+      // --- ABA 1 (SITE DE EVENTOS): MEUS INGRESSOS (CARTEIRA) ---
+      document.getElementById('my-tickets-pill').textContent = String(myTickets.length);
+      document.getElementById('wallet-mine-count').textContent = String(myTickets.length);
+      document.getElementById('wallet-event-count').textContent = String(eventTickets.length);
+
+      const shownTickets = walletScope === 'mine' ? myTickets : eventTickets;
       const ticketsList = document.getElementById('tickets-list');
-      if (!tickets.length) {
-        ticketsList.innerHTML = `<div class="py-gutter-md text-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nenhum ingresso emitido ainda neste evento.</div>`;
+      if (!shownTickets.length) {
+        ticketsList.innerHTML = `
+          <div class="col-span-full py-10 px-4 rounded-xl bg-dark-surface-container-lowest border border-dashed border-dark-outline-variant text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[32px] text-dark-outline">confirmation_number</span>
+            <p class="text-sm font-semibold text-white">Nenhum ingresso na carteira ainda</p>
+            <p class="text-xs text-dark-on-surface-variant">Finalize uma compra acima para receber seu ingresso digital com QR Code imediatamente.</p>
+          </div>
+        `;
       } else {
-        ticketsList.innerHTML = tickets.map(t => {
+        ticketsList.innerHTML = shownTickets.map(t => {
           const targets = TRANSFER_TARGETS
             .filter(u => u.id !== t.titular_id)
-            .map(u => `<option value="${u.id}" class="bg-dark-surface text-dark-on-surface">${u.label}</option>`)
+            .map(u => `<option value="${u.id}" class="bg-dark-surface text-white">${u.label}</option>`)
             .join('');
+          const statusColor = t.status === 'transferido' ? 'bg-purple-500/20 text-purple-300' : 'bg-emerald-500/20 text-emerald-300';
           return `
-            <div class="p-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
-              <div class="flex flex-col">
-                <div class="flex items-center gap-gutter-sm">
-                  <span class="font-mono text-mono-sm text-accent-cyan">${t._id}</span>
-                  <span class="font-title text-body-md text-light-on-surface dark:text-dark-on-surface">${t.setor}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-dark-surface-container-high font-mono text-mono-sm text-accent-teal">${t.qr_code}</span>
+            <div class="ticket-notch p-4 rounded-2xl bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-accent-cyan">${t.evento_nome || t.evento_id}</span>
+                  <h3 class="font-display font-bold text-base text-white mt-0.5">${t.setor}</h3>
                 </div>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Titular: ${formatMember(t.titular_id)} · R$ ${Number(t.valor || 0).toFixed(2)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${statusColor}">${t.status || 'ativo'}</span>
               </div>
-              <div class="flex items-center gap-gutter-xs">
-                <select id="transfer-to-${t._id}" aria-label="Transferir para" class="rounded bg-dark-surface-container border border-dark-outline-variant py-1 pl-2 pr-6 font-mono text-mono-sm text-dark-on-surface">${targets}</select>
-                <button type="button" onclick="transferTicket('${t._id}', '${t.titular_id}')" class="px-gutter-sm py-1 rounded bg-dark-surface-container-high border border-dark-outline-variant font-body text-label-sm text-accent-cyan hover:border-accent-cyan">Transferir</button>
+
+              <div class="p-3 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-between gap-2">
+                <div class="flex flex-col text-xs">
+                  <span class="text-dark-on-surface-variant">Titular</span>
+                  <span class="font-semibold text-white">${displayUserName(t.titular_id)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[24px] text-white">qr_code_2</span>
+                  <span class="font-mono text-xs text-accent-teal font-semibold">${t.qr_code}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <select id="transfer-to-${t._id}" aria-label="Transferir ingresso para" class="flex-1 rounded-lg bg-dark-surface border border-dark-outline-variant py-1.5 pl-2.5 pr-7 text-xs text-white">${targets}</select>
+                <button type="button" onclick="transferTicket('${t._id}', '${t.titular_id}')" class="px-3 py-1.5 rounded-lg bg-dark-surface-container-high hover:bg-brand-blue border border-dark-outline-variant hover:border-brand-blue text-xs font-semibold text-white transition-colors whitespace-nowrap">
+                  Transferir ingresso
+                </button>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      // 4. Professor Evaluation: Neo4j Fraud Rings & Graph + Cassandra History
-      document.getElementById('kpi-fraud-count').textContent = `${graph.alerts.length} alerts`;
-      document.getElementById('kpi-purchases-count').textContent = `${history.purchases.length} writes`;
-      document.getElementById('graph-nodes-edges-count').textContent = `${graph.snapshot.nodes.length} nodes · ${graph.snapshot.edges.length} edges`;
+      // --- ABA 2 (AVALIAÇÃO DO PROFESSOR): TODOS OS DADOS DOS 4 BANCOS ---
+      document.getElementById('kpi-redis-stats').textContent = `${queue.length} na fila · ${reservations.length} reservas`;
+      document.getElementById('kpi-mongo-stats').textContent = `${usersCache.length} users · ${eventTickets.length} ingressos`;
+      document.getElementById('kpi-purchases-count').textContent = `${history.purchases.length} compras · ${history.audit.length} logs`;
+      document.getElementById('kpi-fraud-count').textContent = `${graph.alerts.length} alertas`;
+      document.getElementById('graph-nodes-edges-count').textContent = `${graph.snapshot.nodes.length} nós · ${graph.snapshot.edges.length} arestas`;
 
-      const fraudList = document.getElementById('fraud-alerts-list');
-      fraudList.innerHTML = graph.alerts.length
+      // Redis Reservas Ativas (com botão Expirar TTL)
+      const profResList = document.getElementById('prof-reservations-list');
+      profResList.innerHTML = reservations.length
+        ? reservations.map(r => {
+            const uid = r.key.replace('reserva:', '');
+            return `
+              <div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-dark-surface-container">
+                <span class="text-slate-200"><strong class="text-accent-orange">${r.key}</strong> · ${r.qtd}x ${r.setor} (${r.eventoId})</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-amber-300">TTL ${r.ttl}s</span>
+                  <button type="button" onclick="expireReservationByUser('${uid}')" class="px-2 py-0.5 rounded bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-red-200 text-[11px] font-semibold">Expirar TTL</button>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="text-center py-3 text-dark-on-surface-variant">Nenhuma chave reserva:* ativa no Redis.</div>`;
+
+      // Redis Fila ZSET
+      const profQueueList = document.getElementById('prof-queue-list');
+      profQueueList.innerHTML = queue.length
+        ? queue.slice(0, 25).map(q => {
+            const isMe = isUserMember(q.member, activeUser);
+            return `
+              <div class="py-1.5 flex items-center justify-between ${isMe ? 'text-accent-cyan font-bold' : 'text-slate-300'}">
+                <span>#${q.position} · ${q.member} (${displayUserName(q.member)})</span>
+                <span class="text-dark-on-surface-variant">score: ${q.score}</span>
+              </div>
+            `;
+          }).join('')
+        : `<div class="text-center py-3 text-dark-on-surface-variant">Sorted Set fila:${eventoId} vazio.</div>`;
+
+      // Neo4j Alertas & Arestas
+      document.getElementById('fraud-alerts-list').innerHTML = graph.alerts.length
         ? graph.alerts.map(a => `
-            <div class="p-gutter-sm rounded bg-dark-error-container/35 border border-dark-error text-dark-on-error-container font-mono text-mono-sm">
-              ⚠ <strong>${a.tipo}:</strong> <code>${a.recurso}</code> compartilhado por [${a.usuarios.join(', ')}] — ${a.risco}
+            <div class="p-3 rounded-xl bg-red-950/50 border border-red-500/50 text-red-200 font-mono text-xs">
+              ⚠ <strong>${a.tipo}:</strong> <code class="text-white">${a.recurso}</code> → [${a.usuarios.join(', ')}] · ${a.risco}
             </div>
           `).join('')
-        : `<div class="font-mono text-mono-sm text-accent-teal">✓ Nenhuma anomalia detectada no grafo.</div>`;
+        : `<div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-emerald-300 font-mono text-xs">✓ Nenhuma anomalia detectada no grafo para este evento.</div>`;
 
       document.getElementById('graph-edges-list').innerHTML = graph.snapshot.edges.length
         ? graph.snapshot.edges.slice().reverse().map(e => `<div>${e.from} ──[<span class="text-accent-purple">${e.label}</span>]──▶ ${e.to}</div>`).join('')
-        : `<div>Sem arestas no grafo.</div>`;
+        : `<div class="text-center py-3 text-dark-on-surface-variant">Sem arestas registradas.</div>`;
 
-      const cassList = document.getElementById('cassandra-purchases-list');
-      cassList.innerHTML = history.purchases.length
+      // Cassandra Compras & Auditoria
+      document.getElementById('cassandra-purchases-list').innerHTML = history.purchases.length
         ? history.purchases.map(p => `
-            <div class="py-1.5 flex items-center justify-between gap-gutter-sm">
-              <span><strong class="text-accent-teal">${p.usuario_id}</strong> · ${p.quantidade}x ${p.setor}</span>
-              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">R$ ${Number(p.valor_total).toFixed(2)} · ${new Date(p.comprado_em).toLocaleTimeString('pt-BR')}</span>
+            <div class="py-1.5 flex items-center justify-between gap-2">
+              <span class="text-slate-200"><strong class="text-accent-teal">${p.usuario_id}</strong> · ${p.quantidade}x ${p.setor}</span>
+              <span class="text-dark-on-surface-variant">${brl(p.valor_total)} · ${new Date(p.comprado_em).toLocaleTimeString('pt-BR')}</span>
             </div>
           `).join('')
-        : `<div class="py-gutter-md text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">Sem compras na partição deste evento.</div>`;
+        : `<div class="text-center py-4 text-dark-on-surface-variant">Sem registros na partição compras_por_evento.</div>`;
 
-      // 5. Logs & Trace Inspector
+      document.getElementById('cassandra-audit-list').innerHTML = history.audit.length
+        ? history.audit.map(a => `
+            <div class="py-1.5 flex items-center justify-between gap-2">
+              <span class="text-slate-200"><strong class="text-accent-cyan">[${a.tipo}]</strong> ${a.detalhe}</span>
+              <span class="text-dark-on-surface-variant shrink-0">${new Date(a.ocorrido_em).toLocaleTimeString('pt-BR')}</span>
+            </div>
+          `).join('')
+        : `<div class="text-center py-4 text-dark-on-surface-variant">Sem eventos de auditoria.</div>`;
+
+      // Logs & Trace Inspector
       logsCache = logs;
       document.getElementById('nav-log-badge').textContent = String(logs.length);
       renderLogStream();
     }
 
+    // --- TRACE INSPECTOR (ABA DO PROFESSOR) ---
     function detectEngineTag(dbName) {
       const upper = String(dbName).toUpperCase();
       if (upper.includes('REDIS')) return 'REDIS';
@@ -1158,7 +1393,7 @@
       }
       if (eng === 'CASSANDRA') {
         return {
-          node: 'cassandra-ring-node-02 (Partitionevento_id)',
+          node: 'cassandra-ring-node-02 (Partition: evento_id)',
           cap: 'AP / Tunable QUORUM (Wide-Column)',
           note: 'Modelagem Query-First: escrita/leitura direcionada pela Partition Key (evento_id) e ordenada pela Clustering Column (comprado_em DESC) sem joins.',
         };
@@ -1173,7 +1408,7 @@
       return {
         node: 'mongodb-replica-set (Primary)',
         cap: 'CP · Document Store (BSON/JSON)',
-        note: 'Armazena documentos semiestruturados de eventos (setores e metadados variáveis) e ingressos digitais com histórico embutido de transferências.',
+        note: 'Armazena documentos semiestruturados de eventos (setores e metadados variáveis), perfis de usuários e ingressos digitais com histórico de transferências.',
       };
     }
 
@@ -1187,7 +1422,7 @@
       document.getElementById('trace-id-label').textContent = `ts_${item.ts.slice(11, 23)}`;
       const badge = document.getElementById('trace-engine-badge');
       badge.textContent = eng;
-      badge.className = `px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm ${engineColor(eng)}`;
+      badge.className = `px-2.5 py-1 rounded bg-dark-surface-container-high font-mono text-xs ${engineColor(eng)}`;
       document.getElementById('trace-node').textContent = meta.node;
       document.getElementById('trace-cap').textContent = meta.cap;
       document.getElementById('trace-payload').textContent = item.cmd;
@@ -1204,10 +1439,9 @@
         return matchEng && matchSearch;
       });
 
-      document.getElementById('log-count-label').textContent = `Showing ${filtered.length} events`;
-
+      document.getElementById('log-count-label').textContent = `${filtered.length} eventos`;
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="px-gutter-md py-gutter-lg text-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nenhum comando encontrado para este filtro.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center font-mono text-xs text-dark-on-surface-variant">Nenhum comando encontrado.</td></tr>`;
         return;
       }
 
@@ -1217,15 +1451,12 @@
       tbody.innerHTML = filtered.map((row, idx) => {
         const eng = detectEngineTag(row.db);
         const isSel = idx === selectedLogIndex;
-        const rowBg = isSel
-          ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high'
-          : 'hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high';
         return `
-          <tr data-idx="${idx}" class="${rowBg} cursor-pointer transition-colors">
-            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">${row.ts.slice(11, 23)}</td>
-            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm ${engineColor(eng)}">${eng}</td>
-            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface truncate max-w-md">${row.cmd}</td>
-            <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-accent-teal">200 OK</td>
+          <tr data-idx="${idx}" class="${isSel ? 'bg-dark-surface-container-high' : 'hover:bg-dark-surface-container'} cursor-pointer transition-colors">
+            <td class="px-4 py-2 font-mono text-xs text-dark-on-surface-variant tabular-nums">${row.ts.slice(11, 23)}</td>
+            <td class="px-4 py-2 font-mono text-xs font-semibold ${engineColor(eng)}">${eng}</td>
+            <td class="px-4 py-2 font-mono text-xs text-slate-200 truncate max-w-md">${row.cmd}</td>
+            <td class="px-4 py-2 text-right font-mono text-xs text-accent-teal">200 OK</td>
           </tr>
         `;
       }).join('');
@@ -1238,17 +1469,14 @@
       });
     }
 
-    // Engine Filter Tabs in Professor Evaluation
     document.querySelectorAll('.engine-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         activeEngineFilter = btn.dataset.engine;
         selectedLogIndex = 0;
         document.querySelectorAll('.engine-tab').forEach(b => {
-          b.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-primary', 'dark:text-dark-primary');
-          b.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          b.className = 'engine-tab px-2.5 py-1 rounded text-dark-on-surface-variant font-semibold text-xs';
         });
-        btn.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-primary', 'dark:text-dark-primary');
-        btn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        btn.className = 'engine-tab px-2.5 py-1 rounded bg-dark-surface-container-high text-accent-cyan font-semibold text-xs';
         renderLogStream();
       });
     });
@@ -1259,82 +1487,75 @@
       renderLogStream();
     });
 
-    // Backend Actions
+    // --- AÇÕES DA API ---
     async function enterQueue() {
       try {
-        const eventoId = document.getElementById('eventSelect').value;
         const usuarioId = document.getElementById('userSelect').value;
-        const res = await api('/api/queue/enter', 'POST', { eventoId, usuarioId });
-        showToast(`Sessão adicionada na fila virtual (ZADD) · Posição #${res.position}`);
+        const res = await api('/api/queue/enter', 'POST', { eventoId: selectedEventId, usuarioId });
+        showToast(`Você entrou na fila virtual na posição #${res.position}!`);
         refreshAll();
       } catch (e) { showToast(e.message, true); }
     }
 
     async function burstQueue() {
       try {
-        const eventoId = document.getElementById('eventSelect').value;
-        const res = await api('/api/queue/burst', 'POST', { eventoId, count: 15 });
+        const res = await api('/api/queue/burst', 'POST', { eventoId: selectedEventId, count: 15 });
         throughput += 840;
-        const formatted = `${throughput.toLocaleString('en-US')} req/s`;
-        document.getElementById('header-throughput').textContent = formatted;
-        document.getElementById('kpi-throughput').textContent = formatted;
-        showToast(`Pico simulado (+15 clientes) · Total na fila: ${res.totalInQueue}`);
+        document.getElementById('prof-throughput-pill').textContent = `${throughput.toLocaleString('en-US')} req/s`;
+        showToast(`Pico simulado: +15 fãs adicionados à fila (${res.totalInQueue} no total).`);
         refreshAll();
       } catch (e) { showToast(e.message, true); }
     }
 
     async function createReservation() {
       try {
-        const eventoId = document.getElementById('eventSelect').value;
         const usuarioId = document.getElementById('userSelect').value;
         const sec = getSelectedSector();
         if (!sec) return;
         await api('/api/reservations', 'POST', {
-          eventoId,
+          eventoId: selectedEventId,
           usuarioId,
           setor: sec.codigo,
           qtd: quantity,
         });
-        showToast(`Estoque decrementado (DECRBY) e reserva criada com TTL de 600s!`);
+        showToast(`Ingressos reservados por 10 minutos! Finalize o pagamento para confirmar.`);
         refreshAll();
       } catch (e) { showToast(e.message, true); }
     }
 
     async function expireActiveReservation() {
+      await expireReservationByUser(document.getElementById('userSelect').value);
+    }
+
+    async function expireReservationByUser(usuarioId) {
       try {
-        const usuarioId = document.getElementById('userSelect').value;
         const res = await api(`/api/reservations/${usuarioId}/expire`, 'POST');
-        showToast(`TTL expirado! Worker devolveu ${res.devolvido} ingresso(s) ao estoque no Redis (INCRBY).`);
+        showToast(`Reserva liberada! ${res.devolvido} ingresso(s) voltaram ao estoque disponível.`);
         refreshAll();
       } catch (e) { showToast(e.message, true); }
     }
 
     async function doCheckout() {
       try {
-        const eventoId = document.getElementById('eventSelect').value;
         const usuarioId = document.getElementById('userSelect').value;
         const sec = getSelectedSector();
-
-        // Se o usuário clicou direto em Confirm & Pay sem ter travado a reserva antes, cria a reserva automaticamente primeiro!
         if (!activeReservation && sec) {
           await api('/api/reservations', 'POST', {
-            eventoId,
+            eventoId: selectedEventId,
             usuarioId,
             setor: sec.codigo,
             qtd: quantity,
           });
         }
-
         const res = await api('/api/checkout', 'POST', {
           usuarioId,
           deviceId: document.getElementById('deviceInput').value,
           cardHash: document.getElementById('cardInput').value,
         });
-
         document.getElementById('checkout-confirmed-box').classList.remove('hidden');
         document.getElementById('checkout-confirmed-detail').textContent =
-          `TX: ${res.purchase.compra_id.slice(0, 8)} · ${res.tickets.length} ingresso(s) gravados no Cassandra (compras_por_evento), MongoDB (ingressos) e Neo4j.`;
-        showToast(`Checkout concluído! ${res.tickets.length} ingresso(s) persistidos nos 4 bancos NoSQL.`);
+          `Pedido #${res.purchase.compra_id.slice(0, 8).toUpperCase()} aprovado! ${res.tickets.length} ingresso(s) digital(is) já disponível(is) em Meus Ingressos.`;
+        showToast(`Compra aprovada! ${res.tickets.length} ingresso(s) emitido(s) na sua carteira.`);
         refreshAll();
       } catch (e) { showToast(e.message, true); }
     }
@@ -1345,11 +1566,12 @@
       if (!toUserId) return;
       try {
         await api('/api/tickets/transfer', 'POST', { ticketId, fromUserId, toUserId });
-        showToast(`Ingresso ${ticketId} transferido para ${toUserId} (MongoDB + Neo4j)!`);
+        showToast(`Ingresso transferido com sucesso para ${displayUserName(toUserId)}!`);
         refreshAll();
       } catch (e) { showToast(e.message, true); }
     }
 
+    loadHealth();
     loadUsers().then(() => refreshAll());
   </script>
 </body>
